@@ -1,0 +1,224 @@
+[
+  {
+    "slug": "budget-review",
+    "title": "Reading a design estimate line by line",
+    "topic": "Planning",
+    "project": 3,
+    "intro": "Two totals can look comparable while one excludes lighting, planting and every loose chair. Align the scope before comparing prices.",
+    "sections": [
+      [
+        "Use one drawing issue",
+        "Write the drawing date and revision on each estimate. A price based on an old kitchen plan may omit an island or include cabinets you have since removed. Resolve these differences before looking for savings."
+      ],
+      [
+        "Mark what is still a guess",
+        "Highlight provisional sums and quantities that depend on a survey or sample. Ask what each allowance buys, who will confirm the final selection and when the price can be fixed."
+      ],
+      [
+        "Include the last few metres",
+        "Trace a path from the front gate to the living room. Ask who covers paving, thresholds, outdoor lights and planting. Repeat the exercise from a worktop to the nearest power point. These transitions often cross the boundary between trades."
+      ],
+      [
+        "Keep a decision record",
+        "For each change, record the saving, the consequence for maintenance and the date by which it needs approval. Keep consultant costs, applicable taxes, contingency and client purchases visible alongside construction costs."
+      ]
+    ],
+    "date": "2026-12-14"
+  },
+  {
+    "slug": "two-routes",
+    "title": "One entrance, two very different journeys",
+    "topic": "Planning",
+    "project": 2,
+    "intro": "A first-time gallery visitor and a person delivering a large artwork need different things from the same doorway. Draw both journeys.",
+    "sections": [
+      [
+        "Arrive without a plan",
+        "Stand outside the entrance in the model. Can you see where to ask a question, where to wait and which way the exhibition begins? Check the same view with a small group standing at reception."
+      ],
+      [
+        "Follow the largest object",
+        "Draw the largest expected crate to scale. Move it from the unloading point to its display wall and mark the turns, doors and temporary storage. Ask the operations team where packing material can wait without occupying a public route."
+      ],
+      [
+        "Find the crossover",
+        "Overlay the two paths and circle shared thresholds. At each, compare a second entrance with a change in delivery hours. Test the proposal with the people who will manage the building."
+      ],
+      [
+        "Walk it again on opening night",
+        "Add a queue, a talk in progress and someone leaving early. Keep the public route legible and have accessibility and emergency circulation checked by the appropriate project specialists."
+      ]
+    ],
+    "date": "2026-12-14"
+  },
+  {
+    "slug": "library-joinery",
+    "title": "Design a library around the books you own",
+    "topic": "Interiors",
+    "project": 0,
+    "intro": "The tallest book is a poor guide to an entire wall. Measure the collection in groups and let the unusual pieces interrupt the rhythm.",
+    "sections": [
+      [
+        "Measure in runs",
+        "Stand paperbacks, reference volumes and large art books in separate rows. Measure the length and height of each row. Allow a gap above the books for your hand and leave a few openings free for future purchases."
+      ],
+      [
+        "Sketch the working wall",
+        "Draw the desk, chair and shelves in elevation. Mark the sockets, lamp, cable route and anything that must remain accessible behind a screen. Decide which objects need to be within reach when seated."
+      ],
+      [
+        "Mock up a single bay",
+        "Use tape to mark one shelf and the outer edge of the desk on the floor. Pull a chair back and ask someone to pass behind. A shallow section for paperbacks can give the chair more room without shortening the desk."
+      ],
+      [
+        "Review a corner before ordering",
+        "Ask to see a sample where the shelf meets the upright, including the exposed edge and finish. Confirm how the joiner intends to support the actual book load and how an integrated light can be replaced."
+      ]
+    ],
+    "date": "2026-12-14"
+  },
+  {
+    "slug": "terrace-in-monsoon",
+    "title": "Draw the terrace on a rainy day",
+    "topic": "Landscape",
+    "project": 0,
+    "intro": "The most revealing terrace drawing includes a wet chair, the open door and the route back inside.",
+    "sections": [
+      [
+        "Leave the outlet visible",
+        "Before drawing a seating group, locate the outlets, inspection points and access to services with the project team. Show a person reaching each one. A fixed bench can turn a routine clearing job into a dismantling exercise."
+      ],
+      [
+        "Plan for the first shower",
+        "Imagine carrying cushions in from the farthest chair when it starts to rain. A dry cupboard near the door may be more useful than a second table. Mark the swing of the door and where wet footwear will land."
+      ],
+      [
+        "Study the edge in section",
+        "A plan cannot show the view through a parapet or the shade below a pergola. Ask for a section through the seat and the neighbouring roof. Compare a light screen with planting at mature height."
+      ],
+      [
+        "Bring the roof team in early",
+        "Ask a structural engineer and waterproofing specialist to check existing conditions, saturated planting loads, fixings and drainage before choosing containers. Put the maintenance route on the final furniture drawing."
+      ]
+    ],
+    "date": "2026-12-14"
+  },
+  {
+    "slug": "lighting-after-dark",
+    "title": "A lighting plan for the hour after dinner",
+    "topic": "Interiors",
+    "project": 0,
+    "intro": "For twenty minutes, switch off the ceiling lights. Notice which parts of the room disappear and which surfaces still catch the eye.",
+    "sections": [
+      [
+        "Follow the last plate",
+        "Trace the route from the table to the sink. The person clearing dinner needs a lit worktop while someone else may be reading on the sofa. Separate those two lighting groups on the plan and mark where each person reaches for a switch."
+      ],
+      [
+        "Sit in every chair",
+        "A pendant that looks soft from the door can expose a bright lamp from a low seat. Hang a paper outline at the proposed height and check the view across the table. Look at the window after dark too. It often reflects a source that is outside your direct view."
+      ],
+      [
+        "Make a sample corner",
+        "Bring the actual paint, timber and stone together under a proposed fitting. Compare the colours at full output and dimmed. Check the finish of a book page and a face as carefully as the finish of the wall."
+      ],
+      [
+        "Write a switching brief",
+        "Label three small plans for dinner, reading and cleaning. Shade only the surfaces that need light for each activity. Where the drawings differ, discuss separate controls with the lighting designer and electrician."
+      ]
+    ],
+    "date": "2026-12-14"
+  },
+  {
+    "slug": "renovation-survey",
+    "title": "What deserves to stay?",
+    "topic": "Renovation",
+    "project": 1,
+    "intro": "Walk the existing house with three colours on a plan. Mark what works, what gets in the way and what you still need to understand.",
+    "sections": [
+      [
+        "Start with the good room",
+        "Take a photograph from the seat everyone chooses. Mark the window, the nearest door and the view beyond it. An awkward passage may be shielding that seat from the entrance. If you remove the passage, decide what will do its job."
+      ],
+      [
+        "Separate wear from inconvenience",
+        "A scratched cupboard door and a cupboard that blocks the fridge call for different work. Make two lists, one for condition and another for daily frustrations. On a measured elevation, mark what can be repaired without changing the layout."
+      ],
+      [
+        "Price the unknowns separately",
+        "Ask for assumptions about concealed services, damp and previous alterations to be written beside the estimate. Identify which uncertainties need specialist investigation and when each can be resolved. Keep those sums visible when comparing proposals."
+      ],
+      [
+        "Try the smallest intervention first",
+        "Draw an option with the existing walls and a second with the proposed alterations. Furnish both to the same scale. If moving a door solves the circulation problem, ask what the larger intervention buys in daylight, privacy or usable floor area."
+      ]
+    ],
+    "date": "2026-12-14"
+  },
+  {
+    "slug": "shading-a-home",
+    "title": "Where should the shade fall?",
+    "date": "2026-12-13",
+    "project": 0,
+    "topic": "Climate",
+    "intro": "A deep balcony can keep midday sun off a glass door and still leave a sofa in full glare at five. Start with the hour the room matters most.",
+    "sections": [
+      [
+        "Draw the day",
+        "Mark the seats, worktops and screens on a plan. Beside each, write when it is used. On a west-facing wall in Ahmedabad, late afternoon sun can reach deep into a room just as people return home. Check a sun study for several seasons, including the weeks on either side of summer."
+      ],
+      [
+        "Test the section",
+        "Draw a line from the edge of an overhang to the sill. High sun can be intercepted by a horizontal slab. Lower sun often needs a vertical fin, a tree or a movable screen. Model the view from a seated position so the solution still lets you see out."
+      ],
+      [
+        "Look beyond the window",
+        "A bright paved terrace can reflect light onto the ceiling. Try a patch of planting or a matte sample before committing to the paving. Compare daylight and cooling demand with a specialist before choosing the final glass."
+      ]
+    ]
+  },
+  {
+    "slug": "brief-an-architect",
+    "title": "A brief built around one ordinary day",
+    "date": "2026-12-13",
+    "project": 1,
+    "topic": "Planning",
+    "intro": "A list of rooms gives an architect an area to plan. An account of an ordinary Tuesday gives those rooms a relationship.",
+    "sections": [
+      [
+        "Begin at the door",
+        "Write down what happens in the first five minutes after you get home. Where do bags land? Can someone go straight to the kitchen without crossing a call in the living room? This might suggest a bench, a secondary route or a door that closes."
+      ],
+      [
+        "Name the overlaps",
+        "Record one moment when the house feels crowded. A shared desk may work for two people writing, yet fail when both need to speak. Describe what you need to hear, see or keep private."
+      ],
+      [
+        "Make choices explicit",
+        "Pair a wish list with three things you would protect if the budget tightened. Bring the site dimensions, available funds and any fixed move-in date. Ask the team to show how each early plan handles the three priorities."
+      ]
+    ]
+  },
+  {
+    "slug": "courtyard-design",
+    "title": "Designing the view back from a garden",
+    "date": "2026-12-13",
+    "project": 3,
+    "topic": "Landscape",
+    "intro": "A courtyard is often drawn from the living room looking out. Try starting with the seat at its far edge.",
+    "sections": [
+      [
+        "Turn the chair around",
+        "Stand where you hope to sit. Check whether the view back catches a service door, a neighbouring window or the underside of a balcony. A small shift can place a tree in the foreground and bring a beautifully lit wall into view."
+      ],
+      [
+        "Check the crossing",
+        "Trace the route from the kitchen with a tray in your hands. Allow space to pass a chair in use, consider changes in level and decide where wet shoes will go when it rains."
+      ],
+      [
+        "Plan for growth",
+        "Draw planting at its expected mature spread. Leave a route for maintenance and keep access to drains clear. Revisit the seat after dark with one low light on the path before deciding which surfaces need illumination."
+      ]
+    ]
+  }
+]

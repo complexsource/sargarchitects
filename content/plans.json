@@ -1,0 +1,142 @@
+[
+  {
+    "title": "Ground floor",
+    "intro": "A screened entry opens into the living room. A rear utility door leads to the covered pavilion.",
+    "schedule": [
+      [
+        "Entry hall",
+        "3.5 × 3.8"
+      ],
+      [
+        "Powder room",
+        "2.4 × 3.9"
+      ],
+      [
+        "Living area",
+        "8.6 × 6.0"
+      ],
+      [
+        "Dining area",
+        "6.4 × 4.4"
+      ],
+      [
+        "Kitchen",
+        "6.5 × 3.3"
+      ],
+      [
+        "Utility & pantry",
+        "3.0 × 3.2"
+      ],
+      [
+        "Library",
+        "7.6 × 4.0"
+      ],
+      [
+        "Stair flight",
+        "2.5 × 5.5"
+      ],
+      [
+        "Shaded rear pavilion",
+        "18 × 10"
+      ]
+    ],
+    "note": "The stair and powder room sit behind a solid entrance wall. A side window lights the library. The island faces the dining table. The utility room keeps laundry and storage out of the main view. Plan opening panels at the living room and rear library, with extract for enclosed service spaces.",
+    "review": "Confirm plot boundaries, orientation, access, parking and development limits. Check the stair geometry, headroom, accessibility, escape routes and the rear support grid with the project architect and structural engineer."
+  },
+  {
+    "title": "Upper floor",
+    "intro": "Three bedrooms share a daylit gallery. A second door on the stair landing lets guests reach the garden independently.",
+    "schedule": [
+      [
+        "Stair landing",
+        "5.8 × 4.1"
+      ],
+      [
+        "Family reading bay",
+        "3.8 × 4.4"
+      ],
+      [
+        "Shared shower room",
+        "2.4 × 3.1"
+      ],
+      [
+        "Guest bedroom",
+        "5.5 × 4.6"
+      ],
+      [
+        "Twin bedroom",
+        "6.2 × 4.6"
+      ],
+      [
+        "Screened balcony",
+        "11.6 × 1.4"
+      ],
+      [
+        "Main bedroom zone",
+        "6.1 × 6.9"
+      ],
+      [
+        "Dressing room",
+        "2.2 × 3.8"
+      ],
+      [
+        "Ensuite bath",
+        "3.8 × 6.9"
+      ],
+      [
+        "Gallery",
+        "2.5 deep"
+      ]
+    ],
+    "note": "The main suite has a private terrace opening. A separate landing door lets visitors pass the suite without entering it. Bedroom doors face the gallery. Sliding panels lead to divided balcony bays, with fins for shade and privacy. Check operable windows against actual wind and sun.",
+    "review": "Verify the stair opening, balustrades, turning space and emergency access. Coordinate bathroom exhaust, daylight, plumbing stacks, slab openings and acoustic separation. Confirm live loads where the new upper floor spans the living room."
+  },
+  {
+    "title": "The garden terrace",
+    "intro": "A 180 m² roof deck is proposed over the rear pavilion. The 8 × 3.2 m pool leaves space for a garden and two outdoor rooms.",
+    "schedule": [
+      [
+        "Guest access",
+        "1.6 opening"
+      ],
+      [
+        "Suite access",
+        "4.0 opening"
+      ],
+      [
+        "Garden chairs",
+        "3.4 × 2.8"
+      ],
+      [
+        "Planted border",
+        "1.0 × 8.7"
+      ],
+      [
+        "Sun deck",
+        "3.5 × 4.2"
+      ],
+      [
+        "Plunge pool",
+        "8.0 × 3.2"
+      ],
+      [
+        "Pergola lounge",
+        "5.4 × 5.0"
+      ],
+      [
+        "Screen & console",
+        "3.0 wide"
+      ],
+      [
+        "Dining for six",
+        "3.6 × 3.1"
+      ],
+      [
+        "Drinks counter",
+        "4.0 × 0.8"
+      ]
+    ],
+    "note": "Keep the route between the two entrances and pool clear. Screen the quieter garden seats with planting, orient the cinema inward and use dimmable task lights at the counter. Select climate-suited species and provide access to irrigation and drains.",
+    "review": "Pool and planting remain conditional. Engineer the pavilion, foundations, pool shell, wet soil and pergola for applicable loads. Coordinate drainage, overflows, root barriers, waterproofing, pool equipment, safe access and edge protection. Replace the pool with a dry deck if required."
+  }
+]

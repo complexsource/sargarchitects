@@ -1,0 +1,268 @@
+{
+  "name": "Sarg Architect",
+  "city": "Ahmedabad",
+  "email": "info@sargarchitects.design",
+  "phone": "",
+  "whatsapp": "",
+  "address": "Titanium Heights, Makarba, Ahmedabad, Gujarat 380015, India",
+  "map": "https://www.google.com/maps/place/Titanium+Heights,+Makarba,+Ahmedabad,+Gujarat+380015/@23.0005833,72.5024341,17z/",
+  "profile": "https://www.linkedin.com/company/sarg-architects-design",
+  "nav": {
+    "Home": "/",
+    "Projects": "/projects",
+    "Studio": "/about",
+    "Services": "/services",
+    "Insights": "/insights"
+  },
+  "headline": ["Architecture", "in balance."],
+  "intro": "We are Sarg Architect, an architecture and interior design studio in Ahmedabad. Our work begins with the way people live, the light a site receives and the landscape just beyond its walls.",
+  "team": [],
+  "projects": [
+    {
+      "slug": "canopy-house",
+      "name": "Canopy House",
+      "category": "Residential",
+      "service": "residential-design",
+      "alt": "Concrete villa with deep overhangs and illuminated timber screens beside a reflecting pool at dusk",
+      "idea": "Two broad slabs extend beyond a glass living room, carrying the shade of a tree canopy to the edge of the pool.",
+      "detail": "From the shaded entry, the house opens towards a reflecting pond. Three bedrooms share the upper floor. A gallery beside the stairs lets guests reach the garden terrace without crossing the main suite. A pergola shelters the cinema lounge, leaving the far end of the garden quiet for reading.",
+      "materials": "Exposed concrete, teak, limestone",
+      "rooms": ["Living room", "Library", "Three bedrooms", "Roof garden"]
+    },
+    {
+      "slug": "arc-residence",
+      "name": "Arc Residence",
+      "category": "Interiors",
+      "service": "interior-design",
+      "alt": "Sweeping plaster staircase and linen seating in a sunlit double-height room",
+      "idea": "A curved stair makes a quiet boundary between a tall gathering space and the more intimate rooms behind it.",
+      "detail": "The stair catches a moving pattern of leaves throughout the day. Low seating preserves the view across the room, while a dark timber lining lowers the apparent height of the dining alcove. A woven rug marks the edge of the conversation area without another wall.",
+      "materials": "Lime plaster, oak, linen",
+      "rooms": ["Dining", "Stair", "Lounge", "Garden edge"]
+    },
+    {
+      "slug": "earth-gallery",
+      "name": "Earth Gallery",
+      "category": "Commercial",
+      "service": "commercial-architecture",
+      "alt": "Terracotta brick art gallery organised around a circular opening and a solitary tree",
+      "idea": "A circular opening in a brick wall frames a tree as the first exhibit in a small gallery.",
+      "detail": "The path turns away from the street and follows a shaded colonnade. A quieter side route separates deliveries from arrivals. Between exhibition rooms, visitors return to the court to rest their eyes and find their bearings.",
+      "materials": "Clay brick, gravel, dark steel",
+      "rooms": ["Exhibition", "Store", "Reception", "Court"]
+    },
+    {
+      "slug": "still-garden",
+      "name": "Still Garden",
+      "category": "Landscape",
+      "service": "landscape-design",
+      "alt": "Tropical courtyard with a stone path, water and an open timber pavilion",
+      "idea": "A narrow stretch of still water draws the eye through the garden to a sheltered place to sit.",
+      "detail": "A line of stone treads sets a slow pace along the water. Dense foliage softens the boundary, leaving a clear opening beneath the canopy. From the pavilion, the longest view runs across the pool to the textured wall beyond.",
+      "materials": "Local stone, timber, water",
+      "rooms": ["Pavilion", "Planting", "Path", "Water garden"]
+    }
+  ],
+  "services": [
+    [
+      "architecture",
+      "Architecture",
+      "We translate a site and a brief into a building, from its position on the plot to the depth of a window reveal.",
+      "Start with the survey, access and neighbouring buildings. We compare massing options in plan and section, then develop the selected scheme with the structural and building services teams.",
+      "Site study, concept alternatives, floor plans, elevations, sections and coordinated construction details.",
+      "Do I need a survey?",
+      "A rough plan helps with a first conversation. Reliable levels and boundaries are needed before fixing the building footprint.",
+      0
+    ],
+    [
+      "interior-design",
+      "Interior design",
+      "We plan rooms around movement, furniture, lighting and the things you need within reach.",
+      "Walk through an ordinary day with us. We test furniture clearances, set out switches against actual furniture positions and look at samples in the light of the room before resolving joinery.",
+      "Furniture plans, material palette, lighting layouts, joinery drawings and finish schedules.",
+      "Can we keep existing furniture?",
+      "Yes. Share dimensions and photographs early so clearances, new pieces and electrical points can be designed around it.",
+      1
+    ],
+    [
+      "residential-design",
+      "Residential design",
+      "We shape houses and renovations around family routines, privacy and the changing needs of a household.",
+      "We begin with daily overlaps, from school mornings to guests arriving while someone works. Plans test acoustic separation, daylight, storage and the possibility of adapting a room later.",
+      "Room brief, layout options, indoor and outdoor living studies and detailed house drawings.",
+      "Can a house be built in stages?",
+      "A phased plan can reserve space for future rooms. Structure, services, access and approvals need to be considered for each stage.",
+      0
+    ],
+    [
+      "commercial-architecture",
+      "Commercial architecture",
+      "We design workplaces, retail spaces and galleries around how visitors arrive and how staff work.",
+      "We map customer and staff journeys separately. A test fit checks capacity, circulation and back-of-house needs before we develop the frontage, lighting and fit-out with specialist input.",
+      "Test fits, circulation studies, facade concepts, fit-out drawings and coordination schedules.",
+      "When should we involve the design team?",
+      "A test fit before signing a lease can reveal whether the space accommodates your operating needs and equipment.",
+      2
+    ],
+    [
+      "landscape-design",
+      "Landscape design",
+      "We connect buildings to their surroundings through courtyards, planted thresholds, paths and outdoor rooms.",
+      "We trace sun, water and foot traffic across the site. Seating and shade come first, followed by ground finishes and planting chosen for the local climate and the time available for care.",
+      "Site layout, planting intent, hardscape details and lighting and irrigation coordination.",
+      "Can landscape be planned with the house?",
+      "Yes. Early coordination helps retain trees, align thresholds and reserve room for planting, drainage and outdoor seating.",
+      3
+    ],
+    [
+      "visualisation",
+      "Architectural visualisation",
+      "We use models and rendered views to test decisions that are difficult to see in a drawing.",
+      "We agree on the question each view should answer. A simple model tests proportion, then eye-level images compare finishes, shadow and sight lines from specific positions.",
+      "Massing studies, material comparisons, selected still views and walkthroughs by agreement.",
+      "What files help start a model?",
+      "Dimensioned drawings, reference photos and a short list of decisions to test are a useful starting point.",
+      2
+    ],
+    [
+      "renovation-design",
+      "Renovation design",
+      "We help you decide what to keep, what to repair and where a small change could make an existing home work better.",
+      "We start with a measured plan and a walk through the rooms you use most. If the dining table blocks the garden door, we test a new furniture layout alongside options for changing the opening. We compare the disruption each option would cause and flag any work that needs a specialist review.",
+      "Existing and proposed plans, a retention and removal schedule, finish selections and a suggested sequence of work.",
+      "Can we stay in the house during a renovation?",
+      "It depends on the work. Tell us which rooms must remain usable. We can study a phased layout with the contractor and identify stages when you may need to move out.",
+      1
+    ],
+    [
+      "lighting-design",
+      "Architectural lighting",
+      "We plan light around the way a room changes from a bright morning workspace to a quieter place in the evening.",
+      "At a dining table we consider the faces opposite, the surface below and the view through the window. We set pendant positions against the furniture plan, then group task lights, wall lights and ambient lighting so each can be adjusted independently.",
+      "Lighting layouts, fixture selections, switching groups, scene descriptions and ceiling details for coordination with the electrical team.",
+      "When should lighting design begin?",
+      "Start once the furniture layout is taking shape. That leaves time to coordinate wiring, recessed tracks, curtain pockets and ceiling heights before the finishes are fixed.",
+      0
+    ],
+    [
+      "bespoke-joinery",
+      "Bespoke joinery",
+      "We design fitted kitchens, wardrobes, window seats and libraries around the objects they hold and the people who use them.",
+      "A library starts with the tallest book and the chair you like to read in. We set out shelves, closed storage, cable routes and lighting on the drawings. Before fabrication, we review sample finishes and hardware alongside the maker’s shop drawings.",
+      "Dimensioned elevations and sections, internal storage layouts, finish references and a hardware schedule.",
+      "Can the joinery include appliances we already own?",
+      "Yes. Share model numbers and installation sheets early. We use them to coordinate door swings, service access and the space each appliance needs.",
+      0
+    ],
+    [
+      "terrace-design",
+      "Terrace design",
+      "We turn open roofs and balconies into outdoor rooms for dining, planting, reading and gathering after sunset.",
+      "We follow the route from the stair to the table, keeping a clear path past chairs and planters. A shaded seat can face the view while screens protect neighbouring windows. We coordinate the proposed loads, water management and access with the relevant specialists before detailing fixed elements.",
+      "A terrace layout, shade and privacy studies, planting and furniture selections, and details for lighting and drainage coordination.",
+      "Can an existing roof become a planted terrace?",
+      "It depends on the existing structure, access and roof build-up. We start with available drawings and an inspection, then identify the engineering review and permissions the proposal needs.",
+      0
+    ]
+  ],
+  "process": [
+    [
+      "Listen",
+      "Bring a site plan, your priorities and a working budget. We turn the conversation into a written brief that names the decisions ahead."
+    ],
+    [
+      "Read the site",
+      "We map approach, levels, neighbouring windows, trees and the sun’s path. These observations narrow down where to build and what to leave open."
+    ],
+    [
+      "Test the concept",
+      "Plans and physical or digital studies let us compare routes, volumes and views. We review the trade-offs with you before selecting a direction."
+    ],
+    [
+      "Resolve the details",
+      "Materials, lighting, structure and services come together in coordinated drawings. We check the scope against the budget before tender."
+    ],
+    [
+      "Build and review",
+      "Where site support is commissioned, we review samples, answer drawing queries and inspect key stages with the contractor."
+    ],
+    [
+      "Hand over",
+      "A final walk-through records outstanding items. We review the agreed handover information and discuss how the spaces will be used and cared for."
+    ]
+  ],
+  "faq": [
+    [
+      "How do I choose the right architect?",
+      "Ask to see work with similar constraints. Discuss who will draw the project, who attends site and how revisions are handled. Compare written scopes and exclusions alongside fees."
+    ],
+    [
+      "What is included in architectural design services?",
+      "A typical scope covers site analysis, concepts, plans, elevations and detailed drawings. Confirm in writing whether consultants, applications, interiors, tendering and site visits are included."
+    ],
+    [
+      "How does the architectural design process work?",
+      "The team agrees a brief, studies the site, tests options, develops the selected design and prepares construction information. Site review and handover support follow where agreed."
+    ],
+    [
+      "How does interior design differ from architecture?",
+      "Architecture establishes the building, its structure, openings and relationship to the site. Interiors focus on how rooms work and feel through layout, light, joinery and materials. Both disciplines inform decisions such as window placement."
+    ],
+    [
+      "How long does an architectural project take?",
+      "Timing depends on scale, approvals, decisions and procurement. Ask for a programme separating design reviews, permissions, construction and handover. A renovation may also need time to investigate existing conditions."
+    ],
+    [
+      "What should I prepare before consulting an architect?",
+      "Share the site location, a survey or existing plan if available, a budget range, target dates and examples of spaces you like. Explain what makes each example useful to you."
+    ],
+    [
+      "How can I design a more energy-efficient building?",
+      "Start with climate, orientation and shading. Test insulation, glazing, daylight and natural ventilation together, then size equipment for the remaining demand. Ask for an energy assessment to compare options."
+    ],
+    [
+      "What does an architect charge?",
+      "Fees depend on complexity, deliverables, specialist input and the extent of site involvement. Request a proposal with stage payments, revision allowances, taxes and third-party costs identified."
+    ],
+    [
+      "Where is the Ahmedabad studio?",
+      "Sarg Architect is at Titanium Heights, Makarba, Ahmedabad, Gujarat 380015, India. Use the directions on our Ahmedabad Studio page and confirm your appointment and arrival details by email before travelling."
+    ],
+    [
+      "Can our first consultation be online?",
+      "Choose Video consultation on the enquiry form and share two suitable times, including your time zone. We’ll reply by email to agree on timing and what to have on screen."
+    ],
+    [
+      "Can we start before buying a plot?",
+      "Start with a short list of sites, their dimensions and the rooms you need. Ask for a comparison of access, orientation, neighbouring buildings and possible footprints. Confirm title, planning restrictions and utilities independently before buying."
+    ],
+    [
+      "How do I compare two fee proposals?",
+      "Line up the drawing lists, number of design options, review rounds, site visits, consultant fees and expenses. Ask each team to price the same scope and explain how a later change would be charged."
+    ],
+    [
+      "Can we renovate in stages while living at home?",
+      "Map the rooms that need to remain usable, especially the kitchen and bathroom. Ask the contractor to show temporary access, dust separation and service interruptions. Some phases may still require a move."
+    ],
+    [
+      "Will the studio coordinate lighting and fitted furniture?",
+      "These can be commissioned together. A shared wall elevation lets us check shelf heights, task lighting, switch access and socket positions before cabinets are ordered."
+    ],
+    [
+      "What should we check before planning a rooftop garden?",
+      "Gather roof drawings, maintenance records and photographs of outlets. Ask the relevant specialists to assess capacity, waterproofing, drainage and safe access before deciding on planters or a pergola."
+    ],
+    [
+      "Can I build from a portfolio floor plan?",
+      "The ten concepts are fictional studies. Their plans illustrate room relationships. Any construction proposal needs a site survey, project-specific drawings, engineering and the relevant permissions."
+    ],
+    [
+      "What happens if our budget changes after concept approval?",
+      "Agree a revised cost target and identify the rooms or details worth protecting. Compare delaying a phase with simplifying the building envelope or finishes. Record the effect on fees, programme and drawings before proceeding."
+    ],
+    [
+      "How can I explore a project without 3D motion?",
+      "Enable reduced motion in your device settings and reload the page. You can still read the design intent, inspect plans and explore static views without following the animated camera."
+    ]
+  ]
+}
