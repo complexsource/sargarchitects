@@ -1,3 +1,4 @@
+import { District, AreaIndex, ToolShelf } from "../../components/Local";
 import {
   Compare,
   Materials,
@@ -11,7 +12,15 @@ import Policies from "../../components/Policies";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { entries, data, services, img, articles, pair } from "../../lib";
+import {
+  articleCover,
+  entries,
+  data,
+  services,
+  img,
+  articles,
+  pair,
+} from "../../lib";
 import { meta, Schema, crumbs } from "../../components/Shared";
 import { ServiceDirectory } from "../../components/Expertise";
 import {
@@ -62,6 +71,9 @@ function Enquire({ topic }: { topic: string }) {
   );
 }
 function Content({ id }: { id: string }) {
+  if (id === "planning" || id.startsWith("planning/"))
+    return <ToolShelf slug={id.split("/")[1]} />;
+  if (id.startsWith("ahmedabad/")) return <District slug={id.split("/")[1]} />;
   const s = services.find((s) => "services/" + s[0] === id),
     a = articles.find((a) => "insights/" + a.slug === id),
     i = data.projects.findIndex((p) => "projects/" + p.slug === id),
@@ -167,11 +179,29 @@ function Content({ id }: { id: string }) {
         </>
       );
     case "insights":
-      return <Journal />;
+      return (
+        <Journal
+          articles={articles.map(
+            ({ slug, title, intro, topic, sections }, i) => ({
+              slug,
+              title,
+              intro,
+              topic,
+              notes: sections.length,
+              cover: articleCover(articles[i]),
+            }),
+          )}
+        />
+      );
     case "faq":
       return <Questions />;
     case "ahmedabad":
-      return <Visit local />;
+      return (
+        <>
+          <Visit local />
+          <AreaIndex />
+        </>
+      );
     case "contact":
       return <Visit />;
     case "privacy":

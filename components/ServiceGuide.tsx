@@ -1,10 +1,23 @@
 import Link from "next/link";
 import Image from "next/image";
 import { briefs, projectServices, serviceImage } from "../content/expertise";
-import { data, services } from "../lib";
+import { articles, data, services } from "../lib";
 import { Arrow } from "./Ui";
 
 export function RelatedServices({ slug }: { slug: string }) {
+  const reads: Record<string, string> = {
+    "canopy-house": "bungalow-area",
+    "arc-residence": "narrow-plan",
+    "earth-gallery": "two-routes",
+    "still-garden": "courtyard-rain",
+    "saffron-fold": "multigenerational-home",
+    "fir-and-frost": "timber-finishes",
+    "salt-arcade": "balcony-depth",
+    "northlight-works": "retail-threshold",
+    "rain-loom": "home-office",
+    "dune-vessels": "stone-samples",
+  };
+  const guide = articles.find((a) => a.slug === reads[slug]);
   return (
     <div className="relatedWork">
       <small>Related services</small>
@@ -16,6 +29,12 @@ export function RelatedServices({ slug }: { slug: string }) {
           </Link>
         ))}
       </div>
+      {guide && (
+        <p>
+          Studio reading ·{" "}
+          <Link href={"/insights/" + guide.slug}>{guide.title}</Link>
+        </p>
+      )}
     </div>
   );
 }
@@ -92,6 +111,9 @@ export function StartGuide() {
         </p>
         <Link className="line" href="/insights/brief-an-architect">
           How to write your brief <Arrow />
+        </Link>
+        <Link className="line" href="/planning">
+          Open planning tools <Arrow />
         </Link>
       </div>
     </div>

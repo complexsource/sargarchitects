@@ -6,7 +6,8 @@ mkdirSync("reports", { recursive: true });
 const host = process.env.TEST_SITE || "http://localhost:3100";
 const xml = await (await fetch(host + "/sitemap.xml")).text();
 const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]));
-assert(urls.length >= 42);
+assert(urls.length >= 81);
+const descriptions = new Set();
 const hrefs = new Set(),
   titles = new Set();
 for (const u of urls) {
@@ -20,6 +21,9 @@ for (const u of urls) {
     u.pathname,
   );
   const title = html.match(/<title>(.*?)<\/title>/)[1];
+  const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert(desc && !descriptions.has(desc), u.pathname);
+  descriptions.add(desc);
   assert(!titles.has(title));
   titles.add(title);
   const graph = JSON.parse(
@@ -99,6 +103,15 @@ for (const engine of [chromium, firefox, webkit]) {
         "/privacy",
         "/cookies",
         "/terms",
+        "/planning",
+        "/planning/budget",
+        "/planning/style",
+        "/planning/timeline",
+        "/planning/materials",
+        "/planning/brief",
+        "/planning/glossary",
+        "/ahmedabad/thaltej",
+        "/insights/architect-fees",
       ]) {
         await p.goto(host + path);
         await p.evaluate(() => document.fonts.ready);

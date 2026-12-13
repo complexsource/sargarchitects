@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { services } from "../lib";
+import { services } from "../catalog";
 import { groups, rooms, serviceImage } from "../content/expertise";
 import { Arrow } from "./Ui";
 

@@ -35,7 +35,7 @@ try {
     await visit("/services");
     await p.getByRole("button", { name: "Reject All" }).click();
     const filters = p.locator(".serviceIndex .filters button");
-    for (const [i, total] of [10, 5, 4, 4, 4, 3].entries()) {
+    for (const [i, total] of [15, 7, 6, 6, 5, 4].entries()) {
       await filters.nth(i).click();
       await p.waitForFunction(
         (n) => document.querySelectorAll(".serviceLinks a").length === n,

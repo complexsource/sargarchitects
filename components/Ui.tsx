@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useRef, useState, useEffect } from "react";
-import { data, img } from "../lib";
+import { data, img } from "../catalog";
 import { collection } from "../content/collection";
 
 export function Arrow({ angle = -45 }: { angle?: number }) {
@@ -34,6 +34,8 @@ export function Header() {
           height="161"
           className="logo"
           src="/logo.svg"
+          srcSet="/brand.png 520w, /logo.svg 1140w"
+          sizes="147px"
           alt="Sarg Architects & Design"
         />
       </Link>
@@ -76,6 +78,7 @@ export function Header() {
         {[
           ...links,
           ["Process", "/process"],
+          ["Planning tools", "/planning"],
           ["Gallery", "/gallery"],
           ["FAQs", "/faq"],
           ["Ahmedabad studio", "/ahmedabad"],
@@ -214,7 +217,14 @@ export function Grid({ gallery = false, limit = count }) {
     </>
   );
 }
-export function Form({ enabled }: { enabled: boolean }) {
+export function Form() {
+  const [enabled, enable] = useState<boolean | null>(null);
+  useEffect(() => {
+    fetch("/api/enquiry", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((v) => enable(v.enabled === true))
+      .catch(() => enable(false));
+  }, []);
   const [topic, set] = useState("General enquiry"),
     [status, update] = useState(""),
     [mail, draft] = useState("");
@@ -235,6 +245,7 @@ export function Form({ enabled }: { enabled: boolean }) {
       }}
       onSubmit={async (e) => {
         e.preventDefault();
+        if (enabled === null || status === "Sending…") return;
         const f = e.currentTarget;
         const body = Object.fromEntries(new FormData(f));
         if (
@@ -276,8 +287,25 @@ export function Form({ enabled }: { enabled: boolean }) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(fields),
           });
+          if (res.status === 409) {
+            update(
+              "This request was already submitted. Please check your inbox before trying again.",
+            );
+            return;
+          }
+          if (res.status === 429) {
+            update("Please wait ten minutes before sending another request.");
+            return;
+          }
           if (!res.ok) throw Error();
-          update("Thank you. Your request has been sent to the studio.");
+          const result = await res.json();
+          update(
+            "Thank you. Your request has been sent to the studio. " +
+              (result.reference || "") +
+              (result.confirmation === false
+                ? " We couldn’t send your confirmation email. Please keep this reference."
+                : " Please check your inbox for a confirmation."),
+          );
           window.dispatchEvent(
             new CustomEvent("measure", {
               detail:
@@ -355,16 +383,23 @@ export function Form({ enabled }: { enabled: boolean }) {
       <input hidden tabIndex={-1} autoComplete="off" name="website" />
       <p>
         {enabled
-          ? "Send your details to the studio for a reply."
+          ? "We’ll send your details to the studio and a confirmation to your email."
           : "Your email app will open a draft for you to review and send."}{" "}
         <Link href="/privacy">Privacy policy</Link>
       </p>
       <button
-        disabled={status === "Sending…"}
+        disabled={enabled === null || status === "Sending…"}
         className="pill dark"
         data-track={enabled ? "request_start" : "email_draft"}
       >
-        {enabled ? "Send request" : "Continue in email"} <Arrow />
+        {status === "Sending…"
+          ? status
+          : enabled === null
+            ? "Checking email…"
+            : enabled
+              ? "Send request"
+              : "Continue in email"}{" "}
+        <Arrow />
       </button>
       <p role="status">
         {status}

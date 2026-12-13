@@ -20,6 +20,9 @@ export default function Home() {
             <Link className="line" href="/about">
               About the studio <Arrow />
             </Link>
+            <Link href="/ahmedabad" className="line">
+              Explore our Ahmedabad guides <Arrow />
+            </Link>
           </div>
         </section>
         <section>

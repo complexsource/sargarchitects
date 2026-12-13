@@ -122,9 +122,7 @@ export function Visit({ local = false }: { local?: boolean }) {
             </a>
           )}
         </div>
-        <Form
-          enabled={Boolean(process.env.RESEND_API_KEY && process.env.MAIL_FROM)}
-        />
+        <Form />
       </div>
     </>
   );
@@ -134,9 +132,11 @@ export function Article({
 }: {
   article: (typeof articles)[number];
 }) {
-  const next =
-      articles.find((x) => x.topic === a.topic && x.slug !== a.slug) ??
-      articles[(articles.indexOf(a) + 1) % articles.length],
+  const same = articles.filter((x) => x.topic === a.topic),
+    next =
+      same.length > 1
+        ? same[(same.indexOf(a) + 1) % same.length]
+        : articles[(articles.indexOf(a) + 1) % articles.length],
     p = data.projects[a.project];
   return (
     <article>
@@ -178,6 +178,33 @@ export function Article({
               </a>
             </p>
           )}
+          {a.topic === "Climate" && (
+            <p>
+              Further reading ·{" "}
+              <a href="https://www.energy.gov/articles/energy-101-daylighting">
+                Daylighting, U.S. Department of Energy
+              </a>
+            </p>
+          )}
+          <Link
+            href={
+              a.topic === "Costs"
+                ? "/planning/budget"
+                : a.topic === "Materials"
+                  ? "/planning/materials"
+                  : "/planning/brief"
+            }
+            className="line"
+          >
+            {a.topic === "Costs"
+              ? "Plan your budget"
+              : a.topic === "Materials"
+                ? "Compare finishes"
+                : "Build your project brief"}
+            <Arrow />
+          </Link>
+          <br />
+          <br />
           <small>Read next</small>
           <Link className="line" href={"/insights/" + next.slug}>
             {next.title}
@@ -217,6 +244,31 @@ export function ReadingList() {
   );
 }
 const cases: Record<string, string[]> = {
+  "villa-design": [
+    "Garden first",
+    "Draw the largest outdoor gathering you expect to host. A long table, a shaded seat and a route from the kitchen can determine where the house should end.",
+    "bungalow-area",
+  ],
+  "space-planning": [
+    "A corridor with a purpose",
+    "A wall of storage can replace several freestanding cabinets. Draw the path past the doors when someone is using the cupboard.",
+    "narrow-plan",
+  ],
+  "kitchen-design": [
+    "The breakfast test",
+    "Mark a tea station outside the main preparation route. Give it a plug point, a shelf for cups and a landing surface close to the table.",
+    "kitchen-island",
+  ],
+  "workplace-design": [
+    "One private call",
+    "Walk from the busiest desk to a quiet room carrying a laptop. Check what happens if the first room is occupied and reception is full.",
+    "office-brief",
+  ],
+  "courtyard-design": [
+    "A borrowed view",
+    "Offset two windows across the court. Test whether a person seated inside can see the tree without looking directly into a bedroom.",
+    "courtyard-design",
+  ],
   architecture: [
     "The first five metres",
     "Trace the route from street to seat before fixing the entrance. A turn in the path can protect the living room while a framed view of planting makes the door easy to find.",

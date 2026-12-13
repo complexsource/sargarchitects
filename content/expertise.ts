@@ -1,4 +1,4 @@
-import { data, services, img } from "../lib";
+import { data, services, img } from "../catalog";
 
 export const rooms = [
   {
@@ -35,6 +35,31 @@ export const rooms = [
   },
 ];
 export const briefs: Record<string, string[]> = {
+  "villa-design": [
+    "Plot dimensions and road edge",
+    "Preferred garden activities",
+    "Rooms needed on the entrance level",
+  ],
+  "space-planning": [
+    "Measured plan",
+    "Furniture to retain",
+    "Where two activities conflict",
+  ],
+  "kitchen-design": [
+    "Cooking routines and appliances",
+    "Storage for daily and occasional use",
+    "Existing water and electrical points",
+  ],
+  "workplace-design": [
+    "Peak attendance by team",
+    "Building fit-out conditions",
+    "Confidential and public activities",
+  ],
+  "courtyard-design": [
+    "Views from neighbouring rooms",
+    "Preferred seat and time of use",
+    "Planting and maintenance needs",
+  ],
   architecture: [
     "A site plan or survey, if available",
     "Photos looking towards each neighbouring building",
@@ -95,6 +120,8 @@ export const groups = [
   {
     name: "New home",
     items: [
+      "villa-design",
+      "courtyard-design",
       "residential-design",
       "architecture",
       "interior-design",
@@ -106,6 +133,8 @@ export const groups = [
   {
     name: "Renovation",
     items: [
+      "space-planning",
+      "kitchen-design",
       "renovation-design",
       "interior-design",
       "bespoke-joinery",
@@ -116,6 +145,8 @@ export const groups = [
   {
     name: "Interiors",
     items: [
+      "kitchen-design",
+      "space-planning",
       "interior-design",
       "bespoke-joinery",
       "lighting-design",
@@ -126,6 +157,7 @@ export const groups = [
   {
     name: "Work & culture",
     items: [
+      "workplace-design",
       "commercial-architecture",
       "architecture",
       "lighting-design",
@@ -135,19 +167,36 @@ export const groups = [
   },
   {
     name: "Outdoor spaces",
-    items: ["landscape-design", "terrace-design", "lighting-design"],
+    items: [
+      "courtyard-design",
+      "landscape-design",
+      "terrace-design",
+      "lighting-design",
+    ],
     note: "Choose where to sit at the hottest time of day and where to gather after dark. Plan the shade, planting and paths around those places.",
   },
 ];
 const byProject: Record<string, string[]> = {
-  "canopy-house": ["residential-design", "terrace-design", "bespoke-joinery"],
-  "arc-residence": ["interior-design", "renovation-design", "lighting-design"],
+  "canopy-house": [
+    "villa-design",
+    "kitchen-design",
+    "residential-design",
+    "terrace-design",
+    "bespoke-joinery",
+  ],
+  "arc-residence": [
+    "space-planning",
+    "interior-design",
+    "renovation-design",
+    "lighting-design",
+  ],
   "earth-gallery": ["commercial-architecture", "lighting-design"],
-  "still-garden": ["landscape-design", "lighting-design"],
+  "still-garden": ["courtyard-design", "landscape-design", "lighting-design"],
   "saffron-fold": ["architecture", "residential-design", "bespoke-joinery"],
   "fir-and-frost": ["residential-design", "interior-design", "lighting-design"],
   "salt-arcade": ["architecture", "landscape-design", "visualisation"],
   "northlight-works": [
+    "workplace-design",
     "commercial-architecture",
     "lighting-design",
     "visualisation",
@@ -159,7 +208,11 @@ export function projectServices(slug: string) {
   return services.filter((s) => byProject[slug]?.includes(s[0]));
 }
 export function serviceImage(service: (typeof services)[number]) {
-  const room = rooms.find((r) => r.service === service[0]);
+  const room = rooms.find(
+    (r) =>
+      r.service === service[0] ||
+      (service[0] === "kitchen-design" && r.id === "kitchen"),
+  );
   const project = data.projects[service[7]];
   return room
     ? {

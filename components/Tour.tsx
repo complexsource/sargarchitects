@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { data } from "../lib";
+import { data } from "../catalog";
 import { Arrow } from "./Ui";
 import { guide, type View } from "./tourGuide";
 export default function Tour({ detail = false }: { detail?: boolean }) {
@@ -209,6 +209,8 @@ export default function Tour({ detail = false }: { detail?: boolean }) {
           </svg>
           <img
             src="/logo.svg"
+            srcSet="/brand.png 520w, /logo.svg 1140w"
+            sizes="220px"
             width="520"
             height="161"
             alt="SARG Architects & Design"

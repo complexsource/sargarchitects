@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { data } from "../lib";
+import { data } from "../catalog";
 export default function Model({ index }: { index: number }) {
   const area = useRef<HTMLDivElement>(null),
     [mode, select] = useState("Orbit"),

@@ -1,43 +1,23 @@
-import studio from "./content/studio.json";
-import { collection } from "./content/collection";
-export const data = {
-  ...studio,
-  projects: [
-    ...studio.projects,
-    ...collection.map(
-      ({ name, slug, idea, detail, category, materials, alt, amenities }) => ({
-        name,
-        slug,
-        idea,
-        detail,
-        category,
-        materials,
-        alt,
-        service: "architecture",
-        rooms: amenities,
-      }),
-    ),
-  ],
-};
+import { services, data, img } from "./catalog";
+export { services, data, img };
+import { places, toolsIndex } from "./content/places";
 import articles from "./content/insights.json";
 import pages from "./content/pages.json";
 export { articles };
-export const base =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.sargarchitects.design";
+export const base = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.sargarchitects.design"
+).replace(/\/$/, "");
 export const entries: Record<string, string[]> = {
   "": ["Architecture & Interior Design in Ahmedabad", data.intro],
   ...pages,
 };
-export const services = data.services as [
-  string,
-  string,
-  string,
-  string,
-  string,
-  string,
-  string,
-  number,
-][];
+entries.planning = [
+  "Project planning tools",
+  "Plan your rooms, estimate costs from a quote and build a project brief. Your inputs stay in your browser and you can download a checklist to take to the studio.",
+];
+for (const [k, n, copy] of toolsIndex) entries["planning/" + k] = [n, copy];
+for (const p of places)
+  entries["ahmedabad/" + p.slug] = [p.name + " design guide", p.lead];
 services.forEach(
   ([slug, name, desc]) => (entries["services/" + slug] = [name, desc]),
 );
@@ -45,7 +25,6 @@ articles.forEach((a) => (entries["insights/" + a.slug] = [a.title, a.intro]));
 data.projects.forEach(
   (p) => (entries["projects/" + p.slug] = [p.name, p.idea]),
 );
-export const img = (i: number) => "/" + data.projects[i].slug + ".webp";
 export const pair = (key: string) =>
   key.startsWith("services/")
     ? [
@@ -58,6 +37,14 @@ export const pair = (key: string) =>
       : [];
 
 const covers: Record<string, string> = {
+  "kitchen-island": "/services/kitchen.webp",
+  "home-office": "/services/joinery.webp",
+  "balcony-depth": "/services/terrace.webp",
+  "window-breeze": "/studies/still-garden.webp",
+  "meeting-room": "/studies/earth-gallery.webp",
+  "west-facing": "/services/lighting.webp",
+  "multigenerational-home": "/services/kitchen.webp",
+  "narrow-plan": "/studies/arc-residence.webp",
   "lighting-after-dark": "/services/lighting.webp",
   "library-joinery": "/services/joinery.webp",
   "terrace-in-monsoon": "/services/terrace.webp",

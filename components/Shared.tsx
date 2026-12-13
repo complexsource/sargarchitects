@@ -1,3 +1,4 @@
+import { places, toolsIndex } from "../content/places";
 import Link from "next/link";
 import { serviceImage } from "../content/expertise";
 import { collection } from "../content/collection";
@@ -16,7 +17,19 @@ export function meta(id: string) {
   const study = collection.find((p) => "projects/" + p.slug === id);
   const [name, description] = entries[id],
     title =
-      name +
+      ((
+        {
+          about: "Architecture & Interior Design Studio in Ahmedabad",
+          contact: "Contact Our Ahmedabad Architecture Studio",
+          services: "Architecture & Interior Design Services in Ahmedabad",
+          gallery: "Architectural Renders & Interior Gallery",
+          projects: "Architectural Projects & 3D Walkthroughs",
+          insights: "Architecture & Interior Design Guides",
+          process: "Architectural Design Process",
+          faq: "Architect Fees, Planning & Design FAQs",
+          ahmedabad: "Architects in Ahmedabad · Makarba Studio",
+        } as Record<string, string>
+      )[id] || name) +
       (study ? " · " + study.style + " concept" : "") +
       (id.startsWith("services/") ? " in Ahmedabad" : "") +
       " | " +
@@ -25,9 +38,15 @@ export function meta(id: string) {
   const service = services.find((s) => "services/" + s[0] === id);
   const visual = service ? serviceImage(service) : undefined;
   const article = articles.find((a) => "insights/" + a.slug === id);
-  const image = article
-    ? articleCover(article)
-    : (visual?.src ?? (i >= 0 ? img(i) : "/share.jpg"));
+  const area = places.find((p) => "ahmedabad/" + p.slug === id),
+    tool = toolsIndex.find((t) => "planning/" + t[0] === id);
+  const photo = area?.image ?? tool?.[3];
+  const image =
+    photo !== undefined
+      ? img(photo)
+      : article
+        ? articleCover(article)
+        : (visual?.src ?? (i >= 0 ? img(i) : "/share.jpg"));
   return {
     title,
     description,
@@ -37,14 +56,25 @@ export function meta(id: string) {
       description,
       url: "/" + id,
       siteName: data.name,
+      locale: "en_IN",
+      ...(article
+        ? {
+            type: "article" as const,
+            publishedTime: article.date,
+            section: article.topic,
+          }
+        : { type: "website" as const }),
       images: [
         {
           url: image,
-          alt: article
-            ? "Illustration for " + article.title
-            : i >= 0
-              ? data.projects[i].alt
-              : (visual?.alt ?? "Sarg Architect · Canopy House concept"),
+          alt:
+            photo !== undefined
+              ? data.projects[photo].alt
+              : article
+                ? "Illustration for " + article.title
+                : i >= 0
+                  ? data.projects[i].alt
+                  : (visual?.alt ?? "Sarg Architect · Canopy House concept"),
         },
       ],
     },
@@ -83,6 +113,7 @@ export function Schema({ id }: { id: string }) {
     q = pair(id);
   const a = articles.find((a) => "insights/" + a.slug === id),
     p = data.projects.findIndex((p) => "projects/" + p.slug === id);
+  const area = places.find((p) => "ahmedabad/" + p.slug === id);
   const graph: unknown[] = [
     {
       ...org,
@@ -92,11 +123,15 @@ export function Schema({ id }: { id: string }) {
       name: data.name,
       alternateName: "Sarg Architects & Design",
       url: base,
-      logo: base + "/logo.svg",
+      logo: base + "/brand.png",
       sameAs: [data.profile],
       hasMap: data.map,
       image: base + "/share.jpg",
-      areaServed: "Ahmedabad, Gujarat, India",
+      areaServed: {
+        "@type": "City",
+        name: "Ahmedabad",
+        containedInPlace: { "@type": "State", name: "Gujarat" },
+      },
       email: data.email,
       telephone: data.phone || undefined,
       contactPoint: {
@@ -123,13 +158,24 @@ export function Schema({ id }: { id: string }) {
             ? "AboutPage"
             : id === "gallery"
               ? "ImageGallery"
-              : ["services", "projects", "insights"].includes(id)
+              : ["services", "projects", "insights", "planning"].includes(id)
                 ? "CollectionPage"
                 : "WebPage",
       name,
       description,
       url,
       isPartOf: site,
+      "@id": url + "#page",
+      inLanguage: "en-IN",
+      publisher: org,
+      ...(area
+        ? {
+            about: {
+              "@type": "Place",
+              name: area.name + ", Ahmedabad, Gujarat, India",
+            },
+          }
+        : {}),
       mainEntity: q.length
         ? q.map(([name, text]) => ({
             "@type": "Question",
@@ -139,6 +185,13 @@ export function Schema({ id }: { id: string }) {
         : undefined,
     },
   ];
+  if (area)
+    graph.push({
+      "@type": "Question",
+      name: area.question,
+      acceptedAnswer: { "@type": "Answer", text: area.answer },
+      isPartOf: { "@id": url + "#page" },
+    });
   if (id)
     graph.push({
       "@type": "BreadcrumbList",
@@ -148,6 +201,19 @@ export function Schema({ id }: { id: string }) {
         name: k ? entries[k][0] : "Home",
         item: base + "/" + k,
       })),
+    });
+  if (id === "planning" || id === "ahmedabad")
+    graph.push({
+      "@type": "ItemList",
+      name,
+      itemListElement: Object.keys(entries)
+        .filter((x) => x.startsWith(id + "/"))
+        .map((k, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: entries[k][0],
+          url: base + "/" + k,
+        })),
     });
   if (id === "insights")
     graph.push({
@@ -207,6 +273,7 @@ export function Schema({ id }: { id: string }) {
     graph.push({
       "@type": "BlogPosting",
       headline: name,
+      mainEntityOfPage: { "@id": url + "#page" },
       description,
       url,
       author: org,
@@ -224,6 +291,7 @@ export function Schema({ id }: { id: string }) {
       description,
       url,
       provider: org,
+      serviceType: name,
       areaServed: data.city,
     });
   return (

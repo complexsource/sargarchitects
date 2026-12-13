@@ -7,7 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "prebuild": "node content/validate.mjs && tsx tests/geometry.ts && tsx tests/walk.ts"
+    "prebuild": "node content/validate.mjs && tsx tests/geometry.ts && tsx tests/walk.ts",
+    "textures:mobile": "node content/mobile-textures.mjs",
+    "test:search": "node tests/search.mjs && node tests/planning.mjs"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +17,7 @@
     "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource/cormorant-garamond": "^5.3.1",
     "next": "^16.5.1",
+    "nodemailer": "^10.6.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.6",
@@ -24,6 +27,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",

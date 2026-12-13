@@ -1,3 +1,10 @@
+import { configured, deliver } from "./mail";
+export function GET() {
+  return Response.json(
+    { enabled: configured() },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
 import { z } from "zod";
 import { base, data, services } from "../../../lib";
 import { createHash } from "node:crypto";
@@ -24,7 +31,7 @@ const limits = new Map<string, { until: number; count: number }>();
 const error = (status: number) => Response.json({ ok: false }, { status });
 export async function POST(req: Request) {
   if (
-    req.headers.get("origin") !== base ||
+    req.headers.get("origin") !== (process.env.ENQUIRY_ORIGIN || base) ||
     req.headers.get("content-type") !== "application/json"
   )
     return error(403);
@@ -44,32 +51,22 @@ export async function POST(req: Request) {
   limits.set(ip, limit);
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return error(400);
-  const { name, email, topic, kind, message } = parsed.data;
-  if (!process.env.RESEND_API_KEY || !process.env.MAIL_FROM) return error(503);
+  if (!configured()) return error(503);
+  const duplicateKey =
+    "request-" +
+    createHash("sha256").update(JSON.stringify(parsed.data)).digest("hex");
+  const addressKey =
+    "email-" +
+    createHash("sha256").update(parsed.data.email.toLowerCase()).digest("hex");
+  if (limits.has(duplicateKey)) return error(409);
+  const address = limits.get(addressKey) || { until: now + 600000, count: 0 };
+  if (++address.count > 3) return error(429);
+  limits.set(addressKey, address);
+  limits.set(duplicateKey, { until: now + 90000, count: 1 });
   try {
-    const r = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      signal: AbortSignal.timeout(10000),
-      headers: {
-        Authorization: "Bearer " + process.env.RESEND_API_KEY,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: process.env.MAIL_FROM,
-        to: [data.email],
-        reply_to: email,
-        subject: "Sarg Architect | " + kind + " · " + topic,
-        text: [
-          "SARG ARCHITECT",
-          kind + " · " + topic,
-          "From " + name + " <" + email + ">",
-          message,
-          "Reply to this message to contact the enquirer.",
-        ].join("\n\n"),
-      }),
-    });
-    return r.ok ? Response.json({ ok: true }) : error(502);
+    return Response.json(await deliver(parsed.data));
   } catch {
+    limits.delete(duplicateKey);
     return error(502);
   }
 }

@@ -163,6 +163,56 @@
       "Can an existing roof become a planted terrace?",
       "It depends on the existing structure, access and roof build-up. We start with available drawings and an inspection, then identify the engineering review and permissions the proposal needs.",
       0
+    ],
+    [
+      "villa-design",
+      "Villa & bungalow design",
+      "Plan a villa around the garden, the arrival sequence and the rooms that need privacy when guests arrive.",
+      "We start with two footprint studies at the same built area. One might centre the house on a shaded court, the other open it towards a long garden. A section through the stair shows how daylight reaches the centre and how the upper floor overlooks the outdoor rooms.",
+      "Site options, furnished floor plans, a section through the main living spaces and a garden edge study.",
+      "What should I bring for a 3,000 sq ft bungalow?",
+      "Clarify whether 3,000 sq ft is the plot size or the proposed built area. Bring a survey and list the rooms, parking, outdoor spaces and any future expansion you need.",
+      0
+    ],
+    [
+      "space-planning",
+      "Space planning",
+      "Test a layout against the furniture, routines and movement it must accommodate before committing to partitions.",
+      "We draw the existing plan with doors open and chairs in use. Then we offer alternative furniture and partition arrangements and trace routes at busy times. A short decision list records where the revised layout saves space and where it gives something up.",
+      "Measured information review, furniture layouts, circulation overlays and an agreed layout for further design.",
+      "Can I keep my furniture?",
+      "Yes. Measure each piece at its widest point, including arms and handles. Show any extension leaves, recliners or drawers in their open position.",
+      1
+    ],
+    [
+      "kitchen-design",
+      "Kitchen design",
+      "Coordinate the pantry, preparation surfaces, appliances and dining area around the people who use the kitchen.",
+      "We follow a grocery bag from the entrance to the pantry and a hot meal from the hob to the table. Those routes inform the positions of the island and tall units. We compare a closed cooking area with an open counter and review appliance clearances with suppliers.",
+      "Kitchen plan, cabinet elevations, appliance schedule and service points for specialist coordination.",
+      "Do appliance models matter at concept stage?",
+      "Approximate sizes help shape the plan. Confirm the exact model, ventilation requirements, connection details and door swing before releasing cabinet drawings.",
+      0
+    ],
+    [
+      "workplace-design",
+      "Workplace design",
+      "Balance focused work, client meetings, shared resources and growth in an office layout.",
+      "Staff and visitor journeys are mapped separately. We test seating at peak attendance, map conversations that need privacy and check what visitors can see from reception. A second furniture plan lets the team assess how an extra group could fit.",
+      "Test fits, desk and meeting room schedules, reception study and lighting coordination notes.",
+      "How many desks should we plan for a hybrid office?",
+      "Count peak attendance by team on the same day. Add places for visitors and trainees, then compare that demand with the meeting and quiet rooms used at the same hour.",
+      2
+    ],
+    [
+      "courtyard-design",
+      "Courtyard design",
+      "Shape an outdoor room that brings light, planting and privacy into the centre of a home.",
+      "We compare the views from opposite windows, the duration of shade on the floor and the route for rainwater. A planted court may need a different edge from a court used for family meals. We draw both in section before fixing sill and canopy heights.",
+      "Courtyard plan and sections, planting intent, shade studies and drainage coordination points.",
+      "Will a small court work as a sitting area?",
+      "Draw the chairs in use, the route past them and space to maintain planting. If these overlap, a smaller planted light court and a separate shaded seat may work better.",
+      3
     ]
   ],
   "process": [
@@ -263,6 +313,134 @@
     [
       "How can I explore a project without 3D motion?",
       "Enable reduced motion in your device settings and reload the page. You can still read the design intent, inspect plans and explore static views without following the animated camera."
+    ],
+    [
+      "Can Sarg Architect work on a site outside Makarba?",
+      "Yes. The studio serves all of Ahmedabad from its Makarba office. Share the neighbourhood, road edge and project type so we can plan the first conversation."
+    ],
+    [
+      "What is the difference between plot and built area?",
+      "Plot area measures the land. Built area describes construction across the floors. Ask for a separate breakdown of rooms, walls, circulation and covered outdoor spaces."
+    ],
+    [
+      "Should the garden or the house be planned first?",
+      "Draw both together. Reserve space for the largest outdoor activity, then locate the kitchen and living room so people can get there without crossing private rooms."
+    ],
+    [
+      "Where should a guest bedroom go?",
+      "Look for a short route from the entrance to a bathroom and a door that opens away from family seating. Check privacy with the door left open."
+    ],
+    [
+      "How can a home accommodate older parents?",
+      "Discuss everyday mobility with the people who will use the rooms. Study a step-free entrance, a bedroom near shared spaces and a bathroom planned around individual needs."
+    ],
+    [
+      "Do all bedrooms need the same size?",
+      "List the actual beds, storage and activities for each room. A smaller bedroom with well-placed doors may take the same furniture as a larger one with awkward corners."
+    ],
+    [
+      "How can I protect privacy on a corner plot?",
+      "Mark sightlines from both streets and nearby upper windows. Compare a recessed entry, a screened court and openings angled towards the quieter edge."
+    ],
+    [
+      "How do I compare floor plans fairly?",
+      "Print both at the same scale, add the same furniture and trace the same three journeys. Compare usable space and storage alongside the published areas."
+    ],
+    [
+      "When should we start selecting lights?",
+      "Agree on furniture positions before fixing ceiling points. Review the switching plan while wiring routes can still change."
+    ],
+    [
+      "How do I judge a stone sample?",
+      "View several pieces from the proposed batch in the actual room. Compare the joint, skirting and adjacent timber in daylight and evening light."
+    ],
+    [
+      "Which kitchen layout works for two cooks?",
+      "Sketch separate preparation areas and check access to the fridge, sink and hob with drawers open. Compare a peninsula and island against the same tasks."
+    ],
+    [
+      "Can I reuse existing doors?",
+      "Record the dimensions, swing, frame condition and hardware. Ask the joiner to inspect each door and check its suitability for the proposed opening."
+    ],
+    [
+      "What goes into a furniture schedule?",
+      "Include the room, item, size, quantity, finish, supplier and decision deadline. Label items to keep separately from new purchases."
+    ],
+    [
+      "How much storage should a wardrobe contain?",
+      "Measure hanging clothes by rail length and group folded items by stack height. Allow for luggage and seasonal items before deciding on the internal divisions."
+    ],
+    [
+      "Should every room use the same flooring?",
+      "Continuity can make a compact home feel more open. Compare wear, cleaning and moisture exposure in each room before choosing where the finish changes."
+    ],
+    [
+      "How should I plan a home office for calls?",
+      "Check the camera background, reflections and sound from nearby rooms. Try a call with someone else moving through the house before fixing the desk position."
+    ],
+    [
+      "Can I get a price from a photograph?",
+      "A photograph can communicate finish preferences. A useful estimate also needs dimensions, existing conditions, quantities and a written scope."
+    ],
+    [
+      "What is a provisional sum?",
+      "It is an allowance for work whose scope or price is still uncertain. Ask what is included, when it will be confirmed and how the final amount will be adjusted."
+    ],
+    [
+      "How can we price two design options?",
+      "Issue both with the same quantities basis and finish assumptions. Ask for the differences in structure, services and maintenance to be listed separately."
+    ],
+    [
+      "What should a renovation budget include?",
+      "List removals, repairs, protective work and temporary accommodation alongside new construction and fittings. Keep unresolved site conditions visible as separate allowances."
+    ],
+    [
+      "When should custom furniture be ordered?",
+      "Agree the design early and confirm final dimensions with the fabricator when the relevant site work is ready. Allow for sample review, fabrication and installation."
+    ],
+    [
+      "How are design changes recorded?",
+      "Ask for a dated note with the reason, revised drawing, fee and programme effects. Confirm who can approve the change before the contractor proceeds."
+    ],
+    [
+      "What does a project programme show?",
+      "A useful programme identifies dependencies, decision dates, reviews, purchasing and site stages. Separate your own approval time from the time needed by outside parties."
+    ],
+    [
+      "Can a terrace be completed later?",
+      "Yes, if the team plans future access, load requirements, waterproofing and service routes from the start. Confirm those provisions in the first phase drawings."
+    ],
+    [
+      "Can daylight be too bright?",
+      "Yes. Test glare where people actually sit and work. A shaded opening can give more useful light than a larger window directly facing a screen."
+    ],
+    [
+      "How do we check ventilation on a plan?",
+      "Identify openable panels and trace the air path with internal doors in their normal positions. Ask a specialist to check seasonal comfort and ventilation needs."
+    ],
+    [
+      "What should I record during the monsoon?",
+      "From a safe covered location, note where water collects, how far rain reaches into openings and whether outlets remain accessible. Share dated photographs with the design team."
+    ],
+    [
+      "How can I make a small courtyard useful?",
+      "Choose its main purpose. A planted outlook might need only a maintenance path. A breakfast court needs shaded seating and a dry route to the kitchen."
+    ],
+    [
+      "What information helps with office planning?",
+      "Bring peak attendance figures, team relationships, visitor routes and privacy needs. Include the landlord’s drawing and any fit-out restrictions."
+    ],
+    [
+      "How should we plan a showroom entrance?",
+      "Mark where a visitor slows down, where the first display begins and how another person passes. Test it with both a visitor queue and a delivery."
+    ],
+    [
+      "Can we change the office layout as the team grows?",
+      "Test a second layout with more desks or a larger project table. Check which changes would require moving power, lighting, ventilation or fixed partitions."
+    ],
+    [
+      "How can meeting rooms feel less cramped?",
+      "Draw chairs in use, space for bags and a late arrival reaching the furthest seat. Try a smaller table and wall storage before enlarging the room."
     ]
   ]
 }

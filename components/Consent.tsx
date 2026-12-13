@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState, useRef, useEffect, useSyncExternalStore } from "react";
-import { data } from "../lib";
+import { data } from "../catalog";
 const key = "sarg.preferences.v1",
   duration = 180 * 86400000;
 type Choices = { analytics: boolean; maps: boolean; expires: number };

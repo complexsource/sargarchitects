@@ -73,7 +73,7 @@ try {
     await p.locator(".questions summary").click();
     await click("Tours & plans");
     await click("Clear search and filters");
-    assert.equal(await p.locator(".questions details").count(), 18);
+    assert.equal(await p.locator(".questions details").count(), 50);
     await go("gallery");
     await p.locator(".roomGallery .duet button").first().click();
     await p.locator(".roomGallery dialog img").waitFor();

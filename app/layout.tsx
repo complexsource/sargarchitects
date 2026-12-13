@@ -18,7 +18,7 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body>
         <a className="skip" href="#main">
           Skip to content
@@ -37,6 +37,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <a href={"mailto:" + data.email}>{data.email}</a>
             <Link href="/process">Our process</Link>
             <Link href="/gallery">Gallery</Link>
+            <Link href="/planning">Planning tools</Link>
             <Link href="/faq">FAQs</Link>
             <Link href="/ahmedabad">Ahmedabad studio</Link>
             <Link href="/privacy">Privacy</Link>

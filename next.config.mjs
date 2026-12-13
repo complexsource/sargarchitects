@@ -7,16 +7,25 @@ export default {
   poweredByHeader: false,
   images: { qualities: [75, 85] },
   async redirects() {
-    return Object.entries({
-      "/about-us": "/about",
-      "/contact-us": "/contact",
-      "/blog": "/insights",
-      "/portfolio": "/projects",
-    }).map(([source, destination]) => ({
-      source,
-      destination,
-      permanent: true,
-    }));
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "sargarchitects\\.design" }],
+        destination: "https://www.sargarchitects.design/:path*",
+        permanent: true,
+      },
+      ...Object.entries({
+        "/index.html": "/",
+        "/about-us": "/about",
+        "/contact-us": "/contact",
+        "/blog": "/insights",
+        "/portfolio": "/projects",
+      }).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
+    ];
   },
   async headers() {
     return [

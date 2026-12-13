@@ -102,7 +102,8 @@ export async function build(
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(60, 1, 0.035, 140);
   const load = async (n: string) => {
-    const url = "/tour/" + n + ".webp";
+    const url =
+      (initialWidth <= 700 ? "/tour/mobile/" : "/tour/") + n + ".webp";
     if (typeof document !== "undefined")
       return new T.TextureLoader().loadAsync(url);
     const response = await fetch(url);

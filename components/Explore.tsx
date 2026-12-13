@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { articleCover, data, img, articles } from "../lib";
+import { data, img } from "../catalog";
 import { Arrow } from "./Ui";
 import { rooms } from "../content/expertise";
 function Filters({
@@ -233,6 +233,10 @@ export function Questions() {
   const [q, set] = useState(""),
     [group, pick] = useState("All");
   const groups: Record<string, number[]> = {
+    "Homes & sites": [18, 19, 20, 21, 22, 23, 24, 25],
+    "Interiors & materials": [26, 27, 28, 29, 30, 31, 32, 33],
+    "Budget & scheduling": [34, 35, 36, 37, 38, 39, 40, 41],
+    "Climate & workspaces": [42, 43, 44, 45, 46, 47, 48, 49],
     "Getting started": [0, 5, 8, 9, 10],
     "Scope & fees": [1, 3, 7, 11, 16],
     "Design & delivery": [2, 4, 6, 12, 13, 14],
@@ -292,8 +296,31 @@ export function Questions() {
     </div>
   );
 }
-export function Journal() {
+export function Journal({
+  articles,
+}: {
+  articles: {
+    title: string;
+    slug: string;
+    topic: string;
+    intro: string;
+    cover: string;
+    notes: number;
+  }[];
+}) {
+  const [query, search] = useState("");
   const [topic, set] = useState("All");
+  const rows = articles.filter(
+    (a) =>
+      topicMatch(a.topic) &&
+      (a.title + " " + a.intro)
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
+  function topicMatch(name: string) {
+    return topic === "All" || topic === name;
+  }
+
   return (
     <>
       <Filters
@@ -301,31 +328,52 @@ export function Journal() {
         value={topic}
         pick={set}
       />
+      <div className="searchNotes">
+        <label>
+          Search the journal
+          <input
+            type="search"
+            value={query}
+            placeholder="Try bungalow, light or fees"
+            onChange={(e) => search(e.target.value)}
+          />
+        </label>
+        <span role="status">{rows.length} articles</span>
+        {!rows.length && (
+          <button
+            className="pill dark"
+            onClick={() => {
+              search("");
+              set("All");
+            }}
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
       <div className="journal">
-        {articles
-          .filter((a) => topic === "All" || a.topic === topic)
-          .map((a) => (
-            <Link key={a.slug} href={"/insights/" + a.slug}>
-              <div className="photo">
-                <Image
-                  fill
-                  src={articleCover(a)}
-                  sizes="(max-width:760px) 90vw,45vw"
-                  alt=""
-                />
-              </div>
-              <div>
-                <small>
-                  {a.topic} · {a.sections.length} design notes
-                </small>
-                <h2>{a.title}</h2>
-                <p>{a.intro}</p>
-                <span className="line">
-                  Read article <Arrow />
-                </span>
-              </div>
-            </Link>
-          ))}
+        {rows.map((a) => (
+          <Link key={a.slug} href={"/insights/" + a.slug}>
+            <div className="photo">
+              <Image
+                fill
+                src={a.cover}
+                sizes="(max-width:760px) 90vw,45vw"
+                alt=""
+              />
+            </div>
+            <div>
+              <small>
+                {a.topic} · {a.notes} design notes
+              </small>
+              <h2>{a.title}</h2>
+              <p>{a.intro}</p>
+              <span className="line">
+                Read article <Arrow />
+              </span>
+            </div>
+          </Link>
+        ))}
       </div>
     </>
   );

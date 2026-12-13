@@ -10,15 +10,15 @@ const documents: Record<string, string[][]> = {
     ],
     [
       "What you share",
-      "The enquiry form asks for your name, email, type of request, project or service, meeting preference and message. Use a general site location and leave out identity documents, financial records, confidential drawings and other people’s personal details. We use your information to respond, discuss scope and arrange meetings. A request does not subscribe you to marketing.",
+      "Planning tool entries are calculated in your browser. Downloaded briefs stay on your device until you share them. The enquiry form asks for your name, email, type of request, project or service, meeting preference and message. Use a general site location and leave out identity documents, financial records, confidential drawings and other people’s personal details. We use your information to respond, discuss scope and arrange meetings. A request does not subscribe you to marketing.",
     ],
     [
       "How messages reach us",
-      "With “Continue in email”, the website creates a draft on your device. Review the address and contents before sending. The site does not submit that draft to its enquiry server. Your email application and provider may store drafts and sent mail. With “Send request”, our server checks the form and passes the message to Resend for delivery to the studio mailbox.",
+      "With “Continue in email”, the website creates a draft on your device. Review the address and contents before sending. The site does not submit that draft to its enquiry server. Your email application and provider may store drafts and sent mail. With “Send request”, our server checks the form and sends your details to the studio and a separate acknowledgement to your address. Hostinger Email handles SMTP delivery. If the studio uses the alternative Resend configuration, Resend processes the emails instead. The confirmation includes a reference, request type and topic.",
     ],
     [
       "Technical data and security",
-      "Our hosting infrastructure receives request details such as IP address, browser information, requested URL and time to deliver and protect the site. The enquiry endpoint keeps a temporary counter keyed by a hash of the network address or a shared fallback. It limits requests in ten-minute windows. Expired entries are cleared on subsequent requests or process restart. Please keep personal information out of URLs.",
+      "Our hosting infrastructure receives request details such as IP address, browser information, requested URL and time to deliver and protect the site. The enquiry endpoint keeps a temporary counter keyed by a hash of the network address or a shared fallback. It limits requests in ten-minute windows. Hashed email and submission identifiers also help prevent repeated messages for up to ten minutes. Expired entries are cleared on subsequent requests or process restart. Please keep personal information out of URLs.",
     ],
     [
       "Optional services",
@@ -133,6 +133,10 @@ export default function Policies({ id }: { id: string }) {
             <a href="https://policies.google.com/privacy">Google privacy</a> ·{" "}
             <a href="https://policies.google.com/technologies/cookies">
               Google cookies
+            </a>{" "}
+            ·{" "}
+            <a href="https://www.hostinger.com/legal/privacy-policy">
+              Hostinger privacy
             </a>{" "}
             ·{" "}
             <a href="https://resend.com/legal/privacy-policy">Resend privacy</a>

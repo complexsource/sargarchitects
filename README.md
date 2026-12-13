@@ -2,9 +2,13 @@
 
 Next.js App Router, TypeScript, React, Three.js and locally served Manrope and Cormorant Garamond. The home page opens with a scroll-driven 3D tour of Canopy House. The project studies are illustrative. Review [QA and release checklist](QA.md) before publishing.
 
+See [Search launch and migration](SEARCH-LAUNCH.md) for production verification, account setup, hosting and rollback details.
+
 ## Studio and privacy settings
 
-The studio address and external place URL live in content/studio.json. Contact and Ahmedabad use the same enquiry form, directions destination and map permission. The email draft mode opens the visitor’s mail application. Only server delivery uses Resend. Configure the canonical origin and verified sender before building for server delivery.
+The studio address and external place URL live in content/studio.json. Contact and Ahmedabad use the same enquiry form, directions destination and map permission. The email draft mode opens the visitor’s mail application. Server delivery prefers Hostinger SMTP, then Resend. A form checks /api/enquiry for availability and falls back to a local draft if neither is configured. A successful send means the studio message was accepted by the outgoing server. Confirmation failure is displayed separately to avoid resubmitting the studio enquiry.
+
+For a Windows preview, use PowerShell from the project directory. Run .\mail-local.ps1 connect to verify the mailbox password over TLS and store it encrypted using Windows DPAPI in the user's local application data outside the site. Run .\mail-local.ps1 verify to check access again. Keep the public canonical URL at https://www.sargarchitects.design and start with .\mail-local.ps1 preview for a localhost-only preview. Never copy the encrypted file to the host. The script starts the server with SMTP_USER and SMTP_PASS set only for that process and its children. Use a dedicated sending mailbox in production if you want to avoid giving the app access to a shared inbox.
 
 components/Consent.tsx stores independent maps and measurement preferences under sarg.preferences.v1 in local storage for 180 days. A missing, expired or malformed value blocks optional loads. Settings sync between tabs. A new preference schema should use a new versioned key. Keep the Google Tag Manager container limited to the stated analytics purposes. Check vendor settings, external services and mailbox retention against components/Policies.tsx before publishing.
 
@@ -20,7 +24,7 @@ Copy-Item .env.example .env.local
 npm.cmd run dev
 ```
 
-Copy the example only on initial setup. Open http://localhost:3000. Stop the development server before creating a production preview. To test locally on 3100 change NEXT_PUBLIC_SITE_URL to http://localhost:3100 before the build.
+Copy the example only on initial setup. Open http://localhost:3000. Stop the development server before creating a production preview. For local server-side mail use ENQUIRY_ORIGIN=http://localhost:3100 or the Windows preview script. Leave it unset in production.
 
 ```powershell
 npm.cmd run build
@@ -32,6 +36,7 @@ In a second terminal run these checks. Tracking uses a separate local developmen
 ```powershell
 npx.cmd playwright install chromium firefox webkit
 npm.cmd test
+npm.cmd run test:search
 node tests/visual.mjs
 node tests/tour.mjs
 node tests/services.mjs
@@ -43,11 +48,11 @@ node tests/tracking.mjs
 npm.cmd audit
 ```
 
-The tests expect the current ten concepts and their category names. Change fixtures when replacing them. Review new previews before accepting changed screenshots with node tests/visual.mjs --update.
+Regenerate mobile texture variants with npm.cmd run textures:mobile after changing the source WebP textures. The tests expect the current ten concepts and their category names. Change fixtures when replacing them. Review new previews before accepting changed screenshots with node tests/visual.mjs --update.
 
 ## Architecture and editing
 
-- app/page.tsx composes the home experience. app/[...path]/page.tsx statically builds the other pages. lib.ts assembles the route index used for static parameters, metadata and the sitemap. Unknown paths return 404.
+- app/page.tsx composes the home experience. app/[...path]/page.tsx statically builds the other pages. catalog.ts holds the client catalogue. lib.ts assembles the route index used for static parameters, metadata and the sitemap. Unknown paths return 404.
 - components/Ui.tsx holds navigation, hero, controls, portfolio and forms. components/Shared.tsx owns structured data and shared server components. app/style.css defines colour, layout, type, responsive rules and reduced motion. Use .wrap for content margins, .split for two columns, .grid for projects and .pill or .line for actions.
 - Run `python tests/plans.py` with ReportLab, Pillow, pypdf and Poppler's pdftoppm installed to regenerate the three Canopy House drawings, their PDF and the website schedules. Coordinate changes with components/house.ts. All sizes are virtual design assumptions.
 - components/Tour.tsx maps native scroll distance to 21 chapters. components/tourGuide.ts lists chapter names, scroll stops, descriptions and the world coordinates of furniture labels. Each detail follows its anchor as the camera moves. The renderer checks partition occlusion and limits the screen to two labels on desktop and one on narrow screens. components/tour.worker.ts handles off-thread rendering where available. components/house.ts defines the two-storey house, sliding entrance, garden, reflective water, furniture, texture mapping and camera splines. Edit the route and chapter stops together. Regenerate the loading frame using node tests/poster.mjs with the preview running. The project detail viewer is separate. Reduced-motion visitors can opt in. Without WebGL the opening still links directly to the studio.
@@ -64,7 +69,7 @@ The tests expect the current ten concepts and their category names. Change fixtu
 ## Launch and operations
 
 1. Create a managed Next.js deployment or run npm ci, npm run build and npm start on a Node 24 host behind HTTPS. Static-only hosting cannot serve the enquiry route. Configure the production origin without a trailing slash at build and runtime. The default is https://www.sargarchitects.design. Redirect the alternate hostname to that origin at the edge. Protect previews with authentication and keep them out of search.
-2. Set variables from .env.example through the platform secret manager. Rebuild after changes, including changes to email availability. Never prefix secrets with NEXT_PUBLIC_. Set MAIL_FROM to a verified sender on a domain configured with Resend and RESEND_API_KEY to a restricted sending key. Confirm delivery to the studio mailbox, reply handling and failed-delivery alerts before launch. With either value absent the form prepares an email in the visitor’s mail app. Consultation times are confirmed manually.
+2. Set variables from .env.example through the platform secret manager. Set SMTP_USER to the full Hostinger mailbox address and SMTP_PASS to its password. Never prefix secrets with NEXT_PUBLIC_. Restart the Node server after secret changes. Set NEXT_PUBLIC_SITE_URL to the canonical HTTPS origin without a trailing slash before building. Alternatively configure Resend with MAIL_FROM and RESEND_API_KEY and leave SMTP settings empty. Confirm delivery to the studio mailbox, reply handling and failed-delivery alerts before launch. With no complete provider configuration the form prepares an email in the visitor’s mail app. Consultation times are confirmed manually.
 3. Configure a trusted proxy to overwrite TRUSTED_IP_HEADER, strip spoofable forwarded values and enforce a 12 KB request limit. The route checks origin and JSON, validates fields, checks a honeypot and limits each hashed network identifier to five attempts per ten minutes per process. Apply a shared edge limit for replicated or serverless deployments. Keep request bodies out of logs. Restrict mailbox access and document retention and deletion practices with the owner.
 4. Use the host CDN for immutable Next assets and image optimisation. Retain the configured headers. The CSP permits inline framework scripts and styles, so consider nonce-based dynamic rendering or a tested hash strategy if stronger script restrictions are needed. Test tag changes against CSP. Check dependency advisories and rotate secrets regularly.
 5. Set either NEXT_PUBLIC_GA_ID for direct measurement or NEXT_PUBLIC_GTM_ID for Tag Manager. GTM wins if both exist. In GTM configure a Google tag and custom event triggers. Avoid duplicate automatic page views or form tracking. Disable collection of form fields and sensitive query parameters. Review vendor retention and consent requirements for actual markets.

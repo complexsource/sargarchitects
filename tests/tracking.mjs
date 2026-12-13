@@ -39,7 +39,11 @@ try {
     });
   });
   await p.route("**/api/enquiry", (route) =>
-    route.fulfill({ json: { ok: true } }),
+    route.request().method() === "GET"
+      ? route.continue()
+      : route.fulfill({
+          json: { ok: true, confirmation: true, reference: "SARG-TEST" },
+        }),
   );
   await p.goto(url + "/contact");
   await p.getByText("Customise Preferences", { exact: true }).waitFor();
@@ -57,6 +61,10 @@ try {
   await p.waitForFunction(() =>
     window.dataLayer.some((x) => x.event === "consultation_request"),
   );
+  await p
+    .locator("form [role=status]")
+    .filter({ hasText: "SARG-TEST" })
+    .waitFor();
   assert(tags > 0);
   const events = await p.evaluate(() => JSON.stringify(window.dataLayer));
   assert(!/visitor@example|Unique private|Test Visitor/.test(events));
