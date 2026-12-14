@@ -4,6 +4,11 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { data } from "../../../lib";
 
+const studioInbox = () =>
+  process.env.ENQUIRY_TO ||
+  process.env.SMTP_USER ||
+  "info@sargarchitects.design";
+
 export type Enquiry = {
   name: string;
   email: string;
@@ -42,21 +47,14 @@ function format(reference: string, title: string, lines: string[]) {
     )
     .join("");
   return {
-    text: [
-      data.name,
-      title,
-      reference,
-      ...lines,
-      data.address,
-      data.email,
-    ].join("\n\n"),
-    html: `<!doctype html><html lang="en"><body style="margin:0;background:#ebe9e1;font:16px Arial,sans-serif;color:#262921"><div style="max-width:580px;margin:24px auto;background:#fffdf8"><div style="padding:28px 30px"><img src="cid:studio@sargarchitects.design" width="148" alt="${escape(data.name)}" /></div><div style="padding:32px 30px;background:#242820;color:#faf7ef"><div style="font-size:12px;letter-spacing:2px;color:#e4cfab">${reference}</div><h1 style="margin:18px 0 0;font:normal 36px Georgia,serif">${escape(title)}</h1></div><div style="padding:32px 30px 10px">${content}</div><div style="padding:20px 30px 32px;border-top:1px solid #dad5c7;font-size:13px;line-height:1.8">${escape(data.name)} · Ahmedabad Studio<br>${escape(data.address)}<br><a style="color:#36432c" href="mailto:${data.email}">${data.email}</a></div></div></body></html>`,
+    text: [data.name, title, reference, ...lines, data.address].join("\n\n"),
+    html: `<!doctype html><html lang="en"><body style="margin:0;background:#ebe9e1;font:16px Arial,sans-serif;color:#262921"><div style="max-width:580px;margin:24px auto;background:#fffdf8"><div style="padding:28px 30px"><img src="cid:studio@sargarchitects.design" width="148" alt="${escape(data.name)}" /></div><div style="padding:32px 30px;background:#242820;color:#faf7ef"><div style="font-size:12px;letter-spacing:2px;color:#e4cfab">${reference}</div><h1 style="margin:18px 0 0;font:normal 36px Georgia,serif">${escape(title)}</h1></div><div style="padding:32px 30px 10px">${content}</div><div style="padding:20px 30px 32px;border-top:1px solid #dad5c7;font-size:13px;line-height:1.8">${escape(data.name)} · Ahmedabad Studio<br>${escape(data.address)}</div></div></body></html>`,
   };
 }
 export function messages(e: Enquiry, ref: string): Message[] {
   return [
     {
-      to: data.email,
+      to: studioInbox(),
       replyTo: e.email,
       subject: ref + " · " + e.kind + " · " + e.topic,
       ...format(ref, "New studio enquiry", [
@@ -68,7 +66,7 @@ export function messages(e: Enquiry, ref: string): Message[] {
     },
     {
       to: e.email,
-      replyTo: data.email,
+      replyTo: studioInbox(),
       subject: data.name + " · We received your enquiry · " + ref,
       ...format(ref, "Thank you for getting in touch.", [
         "We’ve received your " +

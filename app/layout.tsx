@@ -30,14 +30,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <small>{data.name} – Ahmedabad Studio</small>
             <span>{data.address}</span>
           </Link>
-          <a className="line" href={"tel:" + data.phone}>
-            Call {data.displayPhone}
-          </a>
           <Link className="big" href="/contact">
             Request a consultation <Arrow />
           </Link>
           <div className="between">
-            <a href={"mailto:" + data.email}>{data.email}</a>
+            <Link href="/contact#enquiry">Enquiry form</Link>
             <Link href="/process">Our process</Link>
             <Link href="/gallery">Gallery</Link>
             <Link href="/planning">Planning tools</Link>

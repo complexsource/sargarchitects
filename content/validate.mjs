@@ -7,12 +7,7 @@ const text = z.string().trim().min(1),
 const studio = z
   .object({
     name: text,
-    email: z.email(),
-    city: text,
-    phone: z.string().regex(/^(\+[1-9]\d{7,14})?$/),
-    whatsapp: z.string().regex(/^(\d{8,15})?$/),
-    address: z.string(),
-    map: z.union([z.literal(""), z.url({ protocol: /^https$/ })]),
+    address: text,
     profile: z.url({ protocol: /^https$/ }),
     nav: z.record(text, z.string().regex(/^\/(?!\/)/)),
     team: z.array(z.object({ name: text, role: text })),

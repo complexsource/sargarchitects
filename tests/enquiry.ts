@@ -1,8 +1,10 @@
 import { POST, GET } from "../app/api/enquiry/route";
-import { base, data } from "../lib";
+import { base } from "../lib";
 import assert from "node:assert/strict";
 import nodemailer from "nodemailer";
 async function test() {
+  const inbox = "studio@example.com";
+  process.env.ENQUIRY_TO = inbox;
   delete process.env.SMTP_USER;
   delete process.env.SMTP_PASS;
   delete process.env.RESEND_API_KEY;
@@ -38,7 +40,7 @@ async function test() {
   assert.equal((await send(undefined, "https://example.org")).status, 403);
   assert.equal((await send(undefined, base, "spam")).status, 400);
   assert.equal((await send()).status, 503);
-  process.env.SMTP_USER = data.email;
+  process.env.SMTP_USER = inbox;
   process.env.SMTP_PASS = "mock";
   const calls: any[] = [];
   let fail = 0;
@@ -65,11 +67,11 @@ async function test() {
   );
   assert.equal(calls.length, 2);
   assert.equal(calls[0].replyTo, "client@example.com");
-  assert.equal(calls[0].to, data.email);
+  assert.equal(calls[0].to, inbox);
   assert.match(calls[0].html, /&lt;Example&gt;/);
   assert.match(calls[0].text, /Test message/);
   assert.equal(calls[1].to, "client@example.com");
-  assert.equal(calls[1].replyTo, data.email);
+  assert.equal(calls[1].replyTo, inbox);
   assert(!calls[1].html.includes("Test message"));
   assert(
     calls.every(
@@ -93,7 +95,7 @@ async function test() {
   global.fetch = async (url, opts) => {
     assert.equal(url, "https://api.resend.com/emails");
     const payload = JSON.parse(String(opts?.body));
-    assert(payload.to[0] === (!count ? data.email : "other@example.com"));
+    assert(payload.to[0] === (!count ? inbox : "other@example.com"));
     count++;
     return new Response("{}");
   };

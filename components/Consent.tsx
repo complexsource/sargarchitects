@@ -238,12 +238,12 @@ export function StudioMap() {
     <div className="studioMap">
       {prefs?.maps ? (
         <iframe
-          title="Google Maps – Titanium Heights, Ahmedabad"
+          title="Google Maps – Corporate Road, Prahlad Nagar, Ahmedabad"
           loading="lazy"
           referrerPolicy="no-referrer"
           src={
             "https://www.google.com/maps?q=" +
-            encodeURIComponent(data.building) +
+            encodeURIComponent(data.address) +
             "&z=17&output=embed"
           }
         />
@@ -260,8 +260,8 @@ export function StudioMap() {
             <path d="M20 47 Q3 30 3 19 A17 17 0 1 1 37 19 Q37 30 20 47Z" />
             <circle cx="20" cy="19" r="6" />
           </svg>
-          <h3>Titanium Heights</h3>
-          <small>A-1103 · Prahlad Nagar</small>
+          <h3>Corporate Road</h3>
+          <small>Prahlad Nagar · Ahmedabad</small>
           <p>
             Allow Google Maps to view the interactive map. Google may use
             cookies and receives your IP address.

@@ -13,27 +13,19 @@ export function Visit({ local = false }: { local?: boolean }) {
           <small>{data.name} – Ahmedabad Studio</small>
           <h2>Meet in Prahlad Nagar</h2>
           <address>
-            {data.address
-              .split(/(?<=,) (?=near |Corporate Road|Ahmedabad,)/)
-              .map((line, i) => (
-                <span key={line}>
-                  {i === 0 ? <strong>{line}</strong> : line}{" "}
-                </span>
-              ))}
+            {data.address.split(/(?<=,) (?=Ahmedabad,)/).map((line, i) => (
+              <span key={line}>
+                {i === 0 ? <strong>{line}</strong> : line}{" "}
+              </span>
+            ))}
           </address>
-          <p>
-            Visits by appointment · Monday to Saturday, 9 AM to 9 PM IST
-            <br />
-            <a className="line" href={"tel:" + data.phone}>
-              Call {data.displayPhone}
-            </a>
-          </p>
+          <p>Visits by appointment · Monday to Saturday, 9 AM to 9 PM IST</p>
           <div className="filters">
             <a
               className="pill dark"
               href={
                 "https://www.google.com/maps/dir/?api=1&destination=" +
-                encodeURIComponent(data.building)
+                encodeURIComponent(data.address)
               }
               target="_blank"
               rel="noopener noreferrer"
@@ -50,8 +42,8 @@ export function Visit({ local = false }: { local?: boolean }) {
             </a>
           </div>
           <p>
-            The map takes you to Titanium Heights. At reception, ask for
-            {data.name} in office A-1103.
+            The map shows Corporate Road. Please confirm your appointment and
+            arrival details before travelling.
           </p>
           <a className="line" href="#enquiry">
             Request a meeting <Arrow angle={90} />
@@ -117,20 +109,12 @@ export function Visit({ local = false }: { local?: boolean }) {
             make. For a studio visit or video call, suggest two times and
             include your time zone.
           </p>
-          <p>
-            <a href={"mailto:" + data.email}>{data.email}</a>
-          </p>
           <Link className="line" href="/insights/brief-an-architect">
             Prepare a brief <Arrow />
           </Link>
           <a href={data.profile} className="line">
             LinkedIn <Arrow />
           </a>
-          {data.whatsapp && (
-            <a className="line" href={"https://wa.me/" + data.whatsapp}>
-              WhatsApp <Arrow />
-            </a>
-          )}
         </div>
         <Form />
       </div>
@@ -151,7 +135,9 @@ export function Article({
   return (
     <article>
       <div className="byline">
-        <small>{a.topic} · {data.name}</small>
+        <small>
+          {a.topic} · {data.name}
+        </small>
         <time dateTime={a.date}>{a.date}</time>
       </div>
       <div className="photo wide">

@@ -51,7 +51,7 @@ export const places = [
     lead: "For a Makarba office, start the fit-out at the lift lobby. The short journey to reception determines what a first-time visitor sees and what remains private.",
     survey:
       "Meet at the building entrance with a colleague who has never visited. Let them find the floor and suite using the existing signs. Record the first point of hesitation and where someone waiting for a meeting would stand.",
-    test: "For an office near our Titanium Heights studio, we would test a shared sample table near reception against a separate consultation room. Compare the two on a day when a courier, a client and a team meeting arrive together.",
+    test: "For an office on Corporate Road, we would test a shared sample table near reception against a separate consultation room. Compare the two on a day when a courier, a client and a team meeting arrive together.",
     bring:
       "The suite plan, access instructions, landlord’s rules and a peak-day attendance chart.",
     question: "How can visitors see our work without seeing client files?",

@@ -59,16 +59,19 @@ try {
     await p.locator('[name="email"]').fill("qa@example.com");
     await p.locator('[name="meeting"]').selectOption("Video consultation");
     await p.locator("textarea").fill("Looking for a renovation");
-    if (await p.locator("form [data-track=email_draft]").count()) {
-      await click("Continue in email");
-      assert(
-        decodeURIComponent(
-          await p.locator('form a[href^="mailto"]').getAttribute("href"),
-        ).includes("Video consultation"),
-      );
-    }
+    assert.equal(
+      await p.locator('a[href^="mailto:"],a[href^="tel:"]').count(),
+      0,
+    );
+    assert.equal(
+      await p
+        .locator("address")
+        .innerText()
+        .then((s) => s.replace(/\s+/g, " ").trim()),
+      "Corporate Road, Prahlad Nagar, Ahmedabad, Gujarat 380015, India",
+    );
     await go("faq");
-    await p.locator("input[type=search]").fill("titanium");
+    await p.locator("input[type=search]").fill("Corporate Road");
     assert.equal(await p.locator(".questions details").count(), 1);
     await p.locator(".questions summary").click();
     await click("Tours & plans");
@@ -90,7 +93,7 @@ try {
       .evaluate((i) => i.decode());
     await shot("journal");
     await click("Planning");
-      assert.equal(await p.locator(".journal a").count(), 4);
+    assert.equal(await p.locator(".journal a").count(), 4);
     await p.locator(".journal a").first().click();
     await p.locator("article aside a").first().click();
     await go("about");

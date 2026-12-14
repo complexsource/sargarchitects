@@ -54,7 +54,7 @@ function Brief() {
     "□ Existing furniture dimensions",
     "□ Budget inclusions and decision dates",
     "□ Questions about fees, consultants and revisions",
-    data.email,
+    "https://www.sargarchitects.design/contact",
   ];
   return (
     <>

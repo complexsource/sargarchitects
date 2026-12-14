@@ -138,15 +138,12 @@ export function Schema({ id }: { id: string }) {
       logo: base + "/brand.png",
       sameAs: [data.profile],
       hasMap: data.map,
-      geo: { "@type": "GeoCoordinates", ...data.buildingPin },
       image: base + studioPreview,
       areaServed: {
         "@type": "City",
         name: "Ahmedabad",
         containedInPlace: { "@type": "State", name: "Gujarat" },
       },
-      email: data.email,
-      telephone: data.phone || undefined,
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: [
@@ -163,8 +160,7 @@ export function Schema({ id }: { id: string }) {
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "Enquiries",
-        telephone: data.phone,
-        email: data.email,
+        url: base + "/contact#enquiry",
       },
       address: {
         "@type": "PostalAddress",

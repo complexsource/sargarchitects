@@ -14,7 +14,7 @@ const documents: Record<string, string[][]> = {
     ],
     [
       "How messages reach us",
-      "With “Continue in email”, the website creates a draft on your device. Review the address and contents before sending. The site does not submit that draft to its enquiry server. Your email application and provider may store drafts and sent mail. With “Send request”, our server checks the form and sends your details to the studio and a separate acknowledgement to your address. Hostinger Email handles SMTP delivery. If the studio uses the alternative Resend configuration, Resend processes the emails instead. The confirmation includes a reference, request type and topic.",
+      "When you select “Send request”,  our server checks the form and sends your details to the studio and a separate acknowledgement to your address. Hostinger Email handles SMTP delivery. If the studio uses the alternative Resend configuration, Resend processes the emails instead. The confirmation includes a reference, request type and topic.",
     ],
     [
       "Technical data and security",
@@ -30,7 +30,7 @@ const documents: Record<string, string[][]> = {
     ],
     [
       "Your choices and concerns",
-      "You can withdraw optional permissions in Cookie settings. For a copy or summary of your information, correction, erasure, withdrawal of an enquiry, a nomination request or a grievance, email us from the address used for the enquiry. Include the approximate date and request type. We may need to verify your identity or retain records required by law. You may also raise unresolved concerns with the appropriate authority where applicable.",
+      "You can withdraw optional permissions in Cookie settings. For a copy or summary of your information, correction, erasure, withdrawal of an enquiry, a nomination request or a grievance, use our contact form with the same email address as your enquiry. Include the approximate date and request type. We may need to verify your identity or retain records required by law. You may also raise unresolved concerns with the appropriate authority where applicable.",
     ],
     [
       "Children and updates",
@@ -70,7 +70,8 @@ const documents: Record<string, string[][]> = {
   terms: [
     [
       "Using this website",
-      data.name + " provides this portfolio and journal for people exploring architecture, interiors, landscape and related design services. Please use the site lawfully and respect the rights of creators, visitors and third parties.",
+      data.name +
+        " provides this portfolio and journal for people exploring architecture, interiors, landscape and related design services. Please use the site lawfully and respect the rights of creators, visitors and third parties.",
     ],
     [
       "Concept projects and visualisations",
@@ -124,8 +125,9 @@ export default function Policies({ id }: { id: string }) {
         ))}
         <h2>Contact and related policies</h2>
         <p>
-          Write to {data.name} at {data.address} or email{" "}
-          <a href={"mailto:" + data.email}>{data.email}</a>.
+          Contact {data.name} through the{" "}
+          <Link href="/contact#enquiry">enquiry form</Link>. Our studio address
+          is {data.address}.
         </p>
         {id !== "terms" && (
           <p>

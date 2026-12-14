@@ -38,6 +38,16 @@ for (const url of urls) {
     head = html.split("</head>")[0],
     main = html.split('<main id="main">')[1]?.split("</main>")[0];
   assert(main, url.pathname);
+  assert(
+    html.includes(
+      "Corporate Road, Prahlad Nagar, Ahmedabad, Gujarat 380015, India",
+    ),
+    url.pathname,
+  );
+  assert(
+    !/href="(?:mailto:|tel:)|@sargarchitects\.design/i.test(html),
+    url.pathname,
+  );
   for (const [, link] of main.matchAll(/<a\b[^>]*\shref="(\/[^"]*)"/g)) {
     const path = new URL(link, site).pathname;
     if (/\.(webp|pdf)$/i.test(path)) photos.add(path);
@@ -69,6 +79,9 @@ for (const url of urls) {
     html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1],
   )["@graph"];
   const page = graph.find((g) => g["@id"] === url.href + "#page");
+  const studio = graph.find((g) => g["@id"] === site + "/#studio");
+  assert.equal(studio.address.streetAddress, "Corporate Road, Prahlad Nagar");
+  assert(!studio.telephone && !studio.email && !studio.geo);
   assert.equal(page?.primaryImageOfPage?.contentUrl, image, url.pathname);
   assert(page.primaryImageOfPage.caption, url.pathname);
   for (const g of graph)

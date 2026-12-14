@@ -226,8 +226,7 @@ export function Form() {
       .catch(() => enable(false));
   }, []);
   const [topic, set] = useState("General enquiry"),
-    [status, update] = useState(""),
-    [mail, draft] = useState("");
+    [status, update] = useState("");
   const topics = [
     "General enquiry",
     ...data.services.map((s) => String(s[1])),
@@ -240,12 +239,11 @@ export function Form() {
   return (
     <form
       onChange={() => {
-        draft("");
         if (status !== "Sending…") update("");
       }}
       onSubmit={async (e) => {
         e.preventDefault();
-        if (enabled === null || status === "Sending…") return;
+        if (!enabled || status === "Sending…") return;
         const f = e.currentTarget;
         const body = Object.fromEntries(new FormData(f));
         if (
@@ -260,26 +258,6 @@ export function Form() {
         const { meeting, ...fields } = body;
         fields.message =
           "Meeting preference — " + meeting + "\n" + body.message;
-        if (!enabled) {
-          const href =
-            "mailto:" +
-            data.email +
-            "?subject=" +
-            encodeURIComponent(data.name + " — " + body.topic) +
-            "&body=" +
-            encodeURIComponent(
-              [
-                body.kind,
-                body.topic,
-                fields.message,
-                body.name,
-                body.email,
-              ].join("\n\n"),
-            );
-          draft(href);
-          location.href = href;
-          return;
-        }
         update("Sending…");
         try {
           const res = await fetch("/api/enquiry", {
@@ -316,9 +294,7 @@ export function Form() {
           );
           f.reset();
         } catch {
-          update(
-            "Could not send. Please retry later or email the studio directly.",
-          );
+          update("Could not send. Please try again later.");
         }
       }}
     >
@@ -382,34 +358,24 @@ export function Form() {
       </label>
       <input hidden tabIndex={-1} autoComplete="off" name="website" />
       <p>
-        {enabled
-          ? "We’ll send your details to the studio and a confirmation to your email."
-          : "Your email app will open a draft for you to review and send."}{" "}
+        {enabled === false
+          ? "Online enquiries are temporarily unavailable. Please try again later."
+          : "We’ll send your details to the studio and a confirmation to your email."}{" "}
         <Link href="/privacy">Privacy policy</Link>
       </p>
       <button
-        disabled={enabled === null || status === "Sending…"}
+        disabled={!enabled || status === "Sending…"}
         className="pill dark"
-        data-track={enabled ? "request_start" : "email_draft"}
+        data-track="request_start"
       >
         {status === "Sending…"
           ? status
           : enabled === null
-            ? "Checking email…"
-            : enabled
-              ? "Send request"
-              : "Continue in email"}{" "}
+            ? "Checking availability…"
+            : "Send request"}{" "}
         <Arrow />
       </button>
-      <p role="status">
-        {status}
-        {mail && (
-          <>
-            Send the draft in your email app to finish.{" "}
-            <a href={mail}>Reopen draft</a> or write to {data.email}.
-          </>
-        )}
-      </p>
+      <p role="status">{status}</p>
     </form>
   );
 }
