@@ -12,7 +12,15 @@ export function Visit({ local = false }: { local?: boolean }) {
         <div>
           <small>Sarg Architect – Ahmedabad Studio</small>
           <h2>Meet in Prahlad Nagar</h2>
-          <address>{data.address}</address>
+          <address>
+            {data.address
+              .split(/(?<=,) (?=near |Corporate Road|Ahmedabad,)/)
+              .map((line, i) => (
+                <span key={line}>
+                  {i === 0 ? <strong>{line}</strong> : line}{" "}
+                </span>
+              ))}
+          </address>
           <p>
             Visits by appointment · Monday to Saturday, 9 AM to 9 PM IST
             <br />
@@ -42,9 +50,8 @@ export function Visit({ local = false }: { local?: boolean }) {
             </a>
           </div>
           <p>
-            Look for Titanium Heights on Corporate Road near Vodafone House.
-            Maps may label the building as Makarba. Ask for A-1103 at reception
-            and confirm your appointment before travelling.
+            The map takes you to Titanium Heights. At reception, ask for
+            Sarg Architect in office A-1103.
           </p>
           <a className="line" href="#enquiry">
             Request a meeting <Arrow angle={90} />

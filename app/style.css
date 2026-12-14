@@ -2572,6 +2572,13 @@ footer .big {
   font-size: 19px;
   max-width: 31ch;
 }
+.visit address span {
+  display: block;
+  line-height: 1.55;
+}
+.visit address span::first-letter {
+  text-transform: uppercase;
+}
 .visit .filters {
   gap: 22px;
 }
