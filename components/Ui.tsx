@@ -28,7 +28,7 @@ export function Header() {
   const links = Object.entries(data.nav);
   return (
     <header>
-      <Link href="/" aria-label="Sarg Architect home">
+      <Link href="/" aria-label={data.name + " home"}>
         <img
           width="520"
           height="161"
@@ -36,7 +36,7 @@ export function Header() {
           src="/logo.svg"
           srcSet="/brand.png 520w, /logo.svg 1140w"
           sizes="147px"
-          alt="Sarg Architects & Design"
+          alt={data.name}
         />
       </Link>
       <nav>
@@ -265,7 +265,7 @@ export function Form() {
             "mailto:" +
             data.email +
             "?subject=" +
-            encodeURIComponent("Sarg — " + body.topic) +
+            encodeURIComponent(data.name + " — " + body.topic) +
             "&body=" +
             encodeURIComponent(
               [

@@ -74,7 +74,7 @@ export function meta(id: string) {
                 ? "Illustration for " + article.title
                 : i >= 0
                   ? data.projects[i].alt
-                  : (visual?.alt ?? "Sarg Architect · Canopy House concept"),
+                  : (visual?.alt ?? data.name + " · Canopy House concept"),
         },
       ],
     },
@@ -121,7 +121,7 @@ export function Schema({ id }: { id: string }) {
         ? ["Organization", "LocalBusiness", "ProfessionalService"]
         : "Organization",
       name: data.name,
-      alternateName: "Sarg Architects & Design",
+      alternateName: "Sarg",
       description: data.intro,
       knowsAbout: services.map((s) => s[1]),
       hasOfferCatalog: { "@id": base + "/services#catalog" },
@@ -171,7 +171,7 @@ export function Schema({ id }: { id: string }) {
       "@type": "WebSite",
       url: base,
       name: data.name,
-      alternateName: "Sarg Architects & Design",
+      alternateName: "Sarg",
       inLanguage: "en-IN",
       publisher: org,
     },

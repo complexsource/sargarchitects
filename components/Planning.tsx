@@ -45,7 +45,7 @@ function Brief() {
   const [notes, set] = useState(prompts.map(() => "")),
     [areas, pick] = useState<string[]>([]);
   const lines = [
-    "Sarg Architect · Project brief",
+    data.name + " · Project brief",
     ...prompts.map((p, i) => p + "\n" + (notes[i] || "To discuss")),
     "Rooms and outdoor spaces\n" + (areas.join(", ") || "To discuss"),
     "First meeting checklist",

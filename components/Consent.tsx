@@ -165,7 +165,7 @@ export function Consent() {
           >
             ×
           </button>
-          <small>Sarg Architect · Privacy</small>
+          <small>{data.name} · Privacy</small>
           <p>
             Allow Google Maps and optional analytics? Both stay off until you
             agree. Change your choice in the footer.{" "}

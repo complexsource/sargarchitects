@@ -27,7 +27,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main id="main">{children}</main>
         <footer>
           <Link href="/ahmedabad" className="studioAddress">
-            <small>Sarg Architect – Ahmedabad Studio</small>
+            <small>{data.name} – Ahmedabad Studio</small>
             <span>{data.address}</span>
           </Link>
           <a className="line" href={"tel:" + data.phone}>

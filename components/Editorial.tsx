@@ -10,7 +10,7 @@ export function Visit({ local = false }: { local?: boolean }) {
       <div className="visit duet">
         <StudioMap />
         <div>
-          <small>Sarg Architect – Ahmedabad Studio</small>
+          <small>{data.name} – Ahmedabad Studio</small>
           <h2>Meet in Prahlad Nagar</h2>
           <address>
             {data.address
@@ -51,7 +51,7 @@ export function Visit({ local = false }: { local?: boolean }) {
           </div>
           <p>
             The map takes you to Titanium Heights. At reception, ask for
-            Sarg Architect in office A-1103.
+            {data.name} in office A-1103.
           </p>
           <a className="line" href="#enquiry">
             Request a meeting <Arrow angle={90} />
@@ -151,7 +151,7 @@ export function Article({
   return (
     <article>
       <div className="byline">
-        <small>{a.topic} · Sarg Architect</small>
+        <small>{a.topic} · {data.name}</small>
         <time dateTime={a.date}>{a.date}</time>
       </div>
       <div className="photo wide">

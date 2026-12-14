@@ -6,7 +6,7 @@ const documents: Record<string, string[][]> = {
   privacy: [
     [
       "Who handles your information",
-      `Sarg Architect operates this website from ${data.address}. This notice covers visitors and prospective clients. A commissioned project may involve separate records and terms.`,
+      `${data.name} operates this website from ${data.address}. This notice covers visitors and prospective clients. A commissioned project may involve separate records and terms.`,
     ],
     [
       "What you share",
@@ -70,7 +70,7 @@ const documents: Record<string, string[][]> = {
   terms: [
     [
       "Using this website",
-      "Sarg Architect provides this portfolio and journal for people exploring architecture, interiors, landscape and related design services. Please use the site lawfully and respect the rights of creators, visitors and third parties.",
+      data.name + " provides this portfolio and journal for people exploring architecture, interiors, landscape and related design services. Please use the site lawfully and respect the rights of creators, visitors and third parties.",
     ],
     [
       "Concept projects and visualisations",
@@ -124,7 +124,7 @@ export default function Policies({ id }: { id: string }) {
         ))}
         <h2>Contact and related policies</h2>
         <p>
-          Write to Sarg Architect at {data.address} or email{" "}
+          Write to {data.name} at {data.address} or email{" "}
           <a href={"mailto:" + data.email}>{data.email}</a>.
         </p>
         {id !== "terms" && (

@@ -16,7 +16,7 @@ for key,file in [('serif','georgia'),('body','arial'),('bold','arialbd')]:
 dest=Path('public/canopy-house-plans.pdf')
 c=canvas.Canvas(str(dest),pagesize=(1200,850))
 c.setTitle('Canopy House | Three-bedroom courtyard villa and roof garden')
-c.setAuthor('Sarg Architect | Design study')
+c.setAuthor('Sarg Architect & Design')
 ink='#222e2b'; paper='#faf9f5';muted='#59655f';sand='#e8dbca';fog='#e8ebe6';oak='#cba883';light='#fffefa';blue='#bddbd9';moss='#9ead87';copper='#945736'
 def txt(x,y,s,n=12,font='body',color=ink,center=False):
     c.setFillColor(HexColor(color));c.setFont(font,n)

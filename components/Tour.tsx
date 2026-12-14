@@ -213,7 +213,7 @@ export default function Tour({ detail = false }: { detail?: boolean }) {
             sizes="220px"
             width="520"
             height="161"
-            alt="SARG Architects & Design"
+            alt={data.name}
           />
           <span>Loading house tour</span>
         </div>

@@ -43,14 +43,14 @@ function format(reference: string, title: string, lines: string[]) {
     .join("");
   return {
     text: [
-      "SARG ARCHITECT",
+      data.name,
       title,
       reference,
       ...lines,
       data.address,
       data.email,
     ].join("\n\n"),
-    html: `<!doctype html><html lang="en"><body style="margin:0;background:#ebe9e1;font:16px Arial,sans-serif;color:#262921"><div style="max-width:580px;margin:24px auto;background:#fffdf8"><div style="padding:28px 30px"><img src="cid:studio@sargarchitects.design" width="148" alt="Sarg Architect" /></div><div style="padding:32px 30px;background:#242820;color:#faf7ef"><div style="font-size:12px;letter-spacing:2px;color:#e4cfab">${reference}</div><h1 style="margin:18px 0 0;font:normal 36px Georgia,serif">${escape(title)}</h1></div><div style="padding:32px 30px 10px">${content}</div><div style="padding:20px 30px 32px;border-top:1px solid #dad5c7;font-size:13px;line-height:1.8">Sarg Architect · Ahmedabad Studio<br>${escape(data.address)}<br><a style="color:#36432c" href="mailto:${data.email}">${data.email}</a></div></div></body></html>`,
+    html: `<!doctype html><html lang="en"><body style="margin:0;background:#ebe9e1;font:16px Arial,sans-serif;color:#262921"><div style="max-width:580px;margin:24px auto;background:#fffdf8"><div style="padding:28px 30px"><img src="cid:studio@sargarchitects.design" width="148" alt="${escape(data.name)}" /></div><div style="padding:32px 30px;background:#242820;color:#faf7ef"><div style="font-size:12px;letter-spacing:2px;color:#e4cfab">${reference}</div><h1 style="margin:18px 0 0;font:normal 36px Georgia,serif">${escape(title)}</h1></div><div style="padding:32px 30px 10px">${content}</div><div style="padding:20px 30px 32px;border-top:1px solid #dad5c7;font-size:13px;line-height:1.8">${escape(data.name)} · Ahmedabad Studio<br>${escape(data.address)}<br><a style="color:#36432c" href="mailto:${data.email}">${data.email}</a></div></div></body></html>`,
   };
 }
 export function messages(e: Enquiry, ref: string): Message[] {
@@ -69,7 +69,7 @@ export function messages(e: Enquiry, ref: string): Message[] {
     {
       to: e.email,
       replyTo: data.email,
-      subject: "Sarg Architect · We received your enquiry · " + ref,
+      subject: data.name + " · We received your enquiry · " + ref,
       ...format(ref, "Thank you for getting in touch.", [
         "We’ve received your " +
           e.kind.toLowerCase() +
@@ -106,7 +106,7 @@ export async function deliver(e: Enquiry) {
     if (smtp && user) {
       const result = await smtp.sendMail({
         ...m,
-        from: { name: "Sarg Architect", address: user },
+        from: { name: data.name, address: user },
         attachments: [
           {
             filename: "sarg.png",
