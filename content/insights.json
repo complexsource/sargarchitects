@@ -1,5 +1,83 @@
 [
   {
+    "slug": "choose-architect-ahmedabad",
+    "title": "How do I choose an architect in Ahmedabad?",
+    "topic": "Planning",
+    "project": 0,
+    "intro": "Give each shortlisted studio the same brief. Compare how they read your plot, what they will draw, who will visit the site and which decisions remain yours.",
+    "date": "2026-12-14",
+    "sections": [
+      [
+        "Bring one difficult choice",
+        "Imagine a west-facing plot with a mature tree near the entrance. Your parents want a bedroom downstairs and you want the living room to open onto a garden. Ask each studio to describe two possible arrangements and the sacrifice each involves. Listen for questions about levels, neighbours, afternoon light and how your parents reach the garden."
+      ],
+      [
+        "Ask to follow one detail from sketch to site",
+        "Choose a window seat, staircase or kitchen from the portfolio. Ask which images are visualisations and which show completed work. If the owner has given permission, compare a drawing with a photograph and ask what changed during construction. This tells you more about coordination than a collection of finished views alone."
+      ],
+      [
+        "Make a common comparison sheet",
+        "Give each proposal a column. Use rows for surveys, concept options, design revisions, consultant coordination, tender drawings, interior details, site visits and handover. Mark each cell as included, separately priced or unresolved. Ask for the name of the person who will respond when the contractor needs a decision."
+      ],
+      [
+        "Leave with a written next step",
+        "After the first conversation, write down what you need to supply and what the studio will return. An example might be a measured survey from you and a scope with a drawing list from the studio. Confirm the fee for that stage and the date you will review it together."
+      ]
+    ]
+  },
+  {
+    "slug": "apartment-renovation-ahmedabad",
+    "title": "What should I measure before renovating an Ahmedabad apartment?",
+    "topic": "Homes",
+    "project": 1,
+    "intro": "Record the fixed services, delivery route and furniture you will keep. These three checks reveal whether a proposed layout can be installed and used comfortably.",
+    "date": "2026-12-14",
+    "sections": [
+      [
+        "Draw the room twice",
+        "On the first plan, mark columns, door swings, windows, shafts and visible plumbing points. On the second, draw the furniture in use. Pull out the dining chairs, open the wardrobe and mark where someone stands to unload the washing machine. Circle the overlaps for your designer."
+      ],
+      [
+        "Measure the journey upstairs",
+        "Take the largest item on your order list and trace its route from unloading to its final position. A long worktop might fit the lift diagonally yet fail to turn on the landing. Ask the fabricator where a joint could fall and compare it with the sink and hob positions before ordering."
+      ],
+      [
+        "Walk through a day without a kitchen",
+        "List where the family will wash up, store food and eat while work is under way. Compare the cost of temporary arrangements with moving out for the most disruptive stage. Ask the society about work hours, lift protection, debris removal and water shutdowns before agreeing a programme."
+      ],
+      [
+        "Separate wishes from verified changes",
+        "Keep a list of items that need investigation, such as a wall you hope to remove or a drain you want to relocate. Ask the appropriate professional to verify feasibility and the required permissions before treating those changes as part of the agreed layout."
+      ]
+    ]
+  },
+  {
+    "slug": "bungalow-quote-ahmedabad",
+    "title": "How do I compare two bungalow quotes in Ahmedabad?",
+    "topic": "Costs",
+    "project": 3,
+    "intro": "Compare both quotes against the same area schedule, drawings and finish list. A lower rate per square foot can still produce a higher total when the measured areas differ.",
+    "date": "2026-12-14",
+    "sections": [
+      [
+        "Check the arithmetic before comparing the rates",
+        "Consider two fictional quotes for the same home. One counts 2,400 sq ft at ₹3,000 per sq ft, giving ₹72 lakh. The other counts 2,700 sq ft at ₹2,800, giving ₹75.6 lakh. The second rate is lower, yet its total is ₹3.6 lakh higher. These figures illustrate the calculation and are not market rates."
+      ],
+      [
+        "Trace the extra 300 sq ft",
+        "Ask each bidder to colour the areas included on a copy of the plan. Look at covered parking, balconies, stair landings and the terrace pavilion. If one bidder includes a space at half rate, show its actual area and the applied rate separately so the difference stays visible."
+      ],
+      [
+        "Price the same kitchen",
+        "Take one elevation and list the worktop, cabinet interiors, shutters, hardware, appliances and fitting labour. Ask both bidders to fill in quantities and allowances. Leave an unanswered item open until someone confirms who supplies it."
+      ],
+      [
+        "Keep a separate owner budget",
+        "Record fees, surveys, garden work, loose furniture and any other owner purchases outside the construction quote. Check whether taxes and delivery are already included before adding them. Keep a dated copy of the drawing revision used for each total."
+      ]
+    ]
+  },
+  {
     "slug": "bungalow-area",
     "title": "How much space does a 3,000 sq ft bungalow need?",
     "topic": "Homes",

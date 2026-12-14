@@ -1,4 +1,4 @@
-import { District, AreaIndex, ToolShelf } from "../../components/Local";
+import { District, AreaIndex, ToolShelf, SiteReading } from "../../components/Local";
 import {
   Compare,
   Materials,
@@ -105,6 +105,7 @@ function Content({ id }: { id: string }) {
       <>
         <MeetingGuide service={s} />
         <ServiceCase slug={s[0]} />
+        <SiteReading service={s[0]} />
       </>
     );
   if (a) return <Article article={a} />;

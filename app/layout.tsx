@@ -30,6 +30,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <small>Sarg Architect – Ahmedabad Studio</small>
             <span>{data.address}</span>
           </Link>
+          <a className="line" href={"tel:" + data.phone}>
+            Call {data.displayPhone}
+          </a>
           <Link className="big" href="/contact">
             Request a consultation <Arrow />
           </Link>

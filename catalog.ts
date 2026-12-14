@@ -2,6 +2,9 @@ import studio from "./content/studio.json";
 import { collection } from "./content/collection";
 export const data = {
   ...studio,
+  displayPhone: studio.phone.replace(/^(\+91)(\d{5})(\d{5})$/, "$1 $2 $3"),
+  building: "Titanium Heights, Makarba, Ahmedabad, Gujarat 380015",
+  buildingPin: { latitude: 23.0006106, longitude: 72.5024577 },
   projects: [
     ...studio.projects,
     ...collection.map(

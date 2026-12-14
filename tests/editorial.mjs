@@ -90,7 +90,7 @@ try {
       .evaluate((i) => i.decode());
     await shot("journal");
     await click("Planning");
-    assert.equal(await p.locator(".journal a").count(), 3);
+      assert.equal(await p.locator(".journal a").count(), 4);
     await p.locator(".journal a").first().click();
     await p.locator("article aside a").first().click();
     await go("about");

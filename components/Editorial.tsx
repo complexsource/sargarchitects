@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { data, articles, articleCover } from "../lib";
 import { StudioMap } from "./Consent";
+import { ArticleLinks } from "./Local";
 import { Arrow, Form } from "./Ui";
 export function Visit({ local = false }: { local?: boolean }) {
   return (
@@ -10,14 +11,21 @@ export function Visit({ local = false }: { local?: boolean }) {
         <StudioMap />
         <div>
           <small>Sarg Architect – Ahmedabad Studio</small>
-          <h2>Meet in Makarba</h2>
+          <h2>Meet in Prahlad Nagar</h2>
           <address>{data.address}</address>
+          <p>
+            Visits by appointment · Monday to Saturday, 9 AM to 9 PM IST
+            <br />
+            <a className="line" href={"tel:" + data.phone}>
+              Call {data.displayPhone}
+            </a>
+          </p>
           <div className="filters">
             <a
               className="pill dark"
               href={
                 "https://www.google.com/maps/dir/?api=1&destination=" +
-                encodeURIComponent(data.address)
+                encodeURIComponent(data.building)
               }
               target="_blank"
               rel="noopener noreferrer"
@@ -34,9 +42,9 @@ export function Visit({ local = false }: { local?: boolean }) {
             </a>
           </div>
           <p>
-            Choose Titanium Heights in Makarba as your destination. Please
-            arrange a time first so we can confirm the entrance and meeting
-            details before you travel.
+            Look for Titanium Heights on Corporate Road near Vodafone House.
+            Maps may label the building as Makarba. Ask for A-1103 at reception
+            and confirm your appointment before travelling.
           </p>
           <a className="line" href="#enquiry">
             Request a meeting <Arrow angle={90} />
@@ -111,11 +119,6 @@ export function Visit({ local = false }: { local?: boolean }) {
           <a href={data.profile} className="line">
             LinkedIn <Arrow />
           </a>
-          {data.phone && (
-            <a className="line" href={"tel:" + data.phone}>
-              {data.phone}
-            </a>
-          )}
           {data.whatsapp && (
             <a className="line" href={"https://wa.me/" + data.whatsapp}>
               WhatsApp <Arrow />
@@ -162,6 +165,7 @@ export function Article({
             </a>
           ))}
           <Link href={"/projects/" + p.slug}>Explore {p.name} ↗</Link>
+          <ArticleLinks slug={a.slug} />
         </aside>
         <div>
           {a.sections.map(([h, t], i) => (

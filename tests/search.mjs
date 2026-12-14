@@ -10,12 +10,18 @@ const xml = await (await fetch(host + "/sitemap.xml")).text();
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (x) => new URL(x[1]),
 );
-assert(urls.length >= 81);
+assert(urls.length >= 87);
+const imageUrls = [...xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(
+  (m) => new URL(m[1]),
+);
+assert(imageUrls.length >= 67);
+for (const image of imageUrls) assert.equal(image.origin, site);
 const slugs = new Set(urls.map((u) => u.pathname));
 assert.equal(slugs.size, urls.length);
 const routes = [],
   types = {},
-  photos = new Set();
+  photos = new Set(imageUrls.map((u) => u.pathname));
+const missingLinks = new Set();
 for (const url of urls) {
   assert.equal(url.origin, site);
   const response = await fetch(host + url.pathname, {
@@ -27,6 +33,11 @@ for (const url of urls) {
     head = html.split("</head>")[0],
     main = html.split('<main id="main">')[1]?.split("</main>")[0];
   assert(main, url.pathname);
+  for (const [, link] of main.matchAll(/<a\b[^>]*\shref="(\/[^"]*)"/g)) {
+    const path = new URL(link, site).pathname;
+    if (/\.(webp|pdf)$/i.test(path)) photos.add(path);
+    else if (!slugs.has(path)) missingLinks.add(path);
+  }
   assert(
     !head.includes("localhost") && !head.includes("noindex"),
     url.pathname,
@@ -41,6 +52,13 @@ for (const url of urls) {
   )["@graph"];
   for (const g of graph)
     for (const t of [g["@type"]].flat()) types[t] = (types[t] || 0) + 1;
+  if (url.pathname.startsWith("/insights/")) {
+    const post = graph.find((node) => node["@type"] === "BlogPosting");
+    assert(
+      post?.articleBody && post.mainEntityOfPage["@id"] === url.href + "#page",
+      url.pathname,
+    );
+  }
   assert(!JSON.stringify(graph).includes("localhost"));
   const description = head.match(
     /<meta name="description" content="(.*?)"/,
@@ -49,13 +67,15 @@ for (const url of urls) {
   assert(title && description);
   routes.push({ url: url.href, title, description, image });
 }
+assert.deepEqual([...missingLinks], []);
+assert.equal(new Set(routes.map((route) => route.title)).size, urls.length);
 for (const f of photos)
   assert((await fetch(host + f, { method: "HEAD" })).ok, f);
 for (const [key, value] of Object.entries({
-  BlogPosting: 30,
+  BlogPosting: 33,
   Service: 15,
   CreativeWork: 10,
-  LocalBusiness: 81,
+  LocalBusiness: 87,
 }))
   assert(types[key] >= value, key);
 for (const [from, to] of Object.entries({

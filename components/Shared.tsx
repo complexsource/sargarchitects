@@ -15,6 +15,7 @@ import {
 import { Arrow } from "./Ui";
 export function meta(id: string) {
   const study = collection.find((p) => "projects/" + p.slug === id);
+  const area = places.find((p) => "ahmedabad/" + p.slug === id);
   const [name, description] = entries[id],
     title =
       ((
@@ -27,9 +28,9 @@ export function meta(id: string) {
           insights: "Architecture & Interior Design Guides",
           process: "Architectural Design Process",
           faq: "Architect Fees, Planning & Design FAQs",
-          ahmedabad: "Architects in Ahmedabad · Makarba Studio",
+          ahmedabad: "Architects in Ahmedabad · Prahlad Nagar Studio",
         } as Record<string, string>
-      )[id] || name) +
+      )[id] || (area ? area.name + ", Ahmedabad · " + area.title : name)) +
       (study ? " · " + study.style + " concept" : "") +
       (id.startsWith("services/") ? " in Ahmedabad" : "") +
       " | " +
@@ -38,8 +39,7 @@ export function meta(id: string) {
   const service = services.find((s) => "services/" + s[0] === id);
   const visual = service ? serviceImage(service) : undefined;
   const article = articles.find((a) => "insights/" + a.slug === id);
-  const area = places.find((p) => "ahmedabad/" + p.slug === id),
-    tool = toolsIndex.find((t) => "planning/" + t[0] === id);
+  const tool = toolsIndex.find((t) => "planning/" + t[0] === id);
   const photo = area?.image ?? tool?.[3];
   const image =
     photo !== undefined
@@ -122,10 +122,14 @@ export function Schema({ id }: { id: string }) {
         : "Organization",
       name: data.name,
       alternateName: "Sarg Architects & Design",
+      description: data.intro,
+      knowsAbout: services.map((s) => s[1]),
+      hasOfferCatalog: { "@id": base + "/services#catalog" },
       url: base,
       logo: base + "/brand.png",
       sameAs: [data.profile],
       hasMap: data.map,
+      geo: { "@type": "GeoCoordinates", ...data.buildingPin },
       image: base + "/share.jpg",
       areaServed: {
         "@type": "City",
@@ -134,9 +138,23 @@ export function Schema({ id }: { id: string }) {
       },
       email: data.email,
       telephone: data.phone || undefined,
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "09:00",
+        closes: "21:00",
+      },
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "Enquiries",
+        telephone: data.phone,
         email: data.email,
       },
       address: {
@@ -148,7 +166,15 @@ export function Schema({ id }: { id: string }) {
         addressCountry: "IN",
       },
     },
-    { ...site, "@type": "WebSite", url: base, name: data.name, publisher: org },
+    {
+      ...site,
+      "@type": "WebSite",
+      url: base,
+      name: data.name,
+      alternateName: "Sarg Architects & Design",
+      inLanguage: "en-IN",
+      publisher: org,
+    },
     {
       "@type": q.length
         ? "FAQPage"
@@ -182,7 +208,11 @@ export function Schema({ id }: { id: string }) {
             name,
             acceptedAnswer: { "@type": "Answer", text },
           }))
-        : undefined,
+        : a || p >= 0
+          ? { "@id": url + "#work" }
+          : id === "ahmedabad" || id === "about" || id === "contact"
+            ? org
+            : undefined,
     },
   ];
   if (area)
@@ -228,13 +258,21 @@ export function Schema({ id }: { id: string }) {
     });
   if (id === "services")
     graph.push({
-      "@type": "ItemList",
+      "@id": base + "/services#catalog",
+      "@type": ["ItemList", "OfferCatalog"],
       name,
       itemListElement: services.map(([slug, n], i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: n,
         url: base + "/services/" + slug,
+        item: {
+          "@type": "Service",
+          "@id": base + "/services/" + slug + "#service",
+          name: n,
+          provider: org,
+          url: base + "/services/" + slug,
+        },
       })),
     });
   if (id === "projects")
@@ -254,6 +292,9 @@ export function Schema({ id }: { id: string }) {
   if (p >= 0)
     graph.push({
       "@type": "CreativeWork",
+      "@id": url + "#work",
+      mainEntityOfPage: { "@id": url + "#page" },
+      creativeWorkStatus: "Concept design",
       name,
       description,
       genre: concept?.style ?? "Illustrative concept",
@@ -272,6 +313,10 @@ export function Schema({ id }: { id: string }) {
   if (a)
     graph.push({
       "@type": "BlogPosting",
+      "@id": url + "#work",
+      articleBody: a.sections
+        .map(([heading, text]) => heading + "\n" + text)
+        .join("\n\n"),
       headline: name,
       mainEntityOfPage: { "@id": url + "#page" },
       description,
@@ -287,6 +332,11 @@ export function Schema({ id }: { id: string }) {
   if (id.startsWith("services/"))
     graph.push({
       "@type": "Service",
+      "@id": url + "#service",
+      mainEntityOfPage: { "@id": url + "#page" },
+      image:
+        base +
+        serviceImage(services.find((s) => "services/" + s[0] === id)!).src,
       name,
       description,
       url,

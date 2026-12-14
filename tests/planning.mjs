@@ -73,7 +73,7 @@ try {
     await p.locator("input[type=search]").fill("clerestory");
     assert.equal(await p.locator("details").count(), 1);
     await p.goto(host + "/ahmedabad");
-    assert.equal(await p.locator(".districts .duet a").count(), 6);
+    assert.equal(await p.locator(".districts .duet a").count(), 9);
     await p.locator(".districts .duet a").first().click();
     await p.locator(".district summary").click();
     await p.locator(".district img").evaluate((i) => i.decode());

@@ -4,6 +4,82 @@ import { places, toolsIndex } from "../content/places";
 import { data, services, img, articles } from "../lib";
 import { Arrow } from "./Ui";
 import Planning from "./Planning";
+const reading: Record<string, string[]> = {
+  architecture: [
+    "choose-architect-ahmedabad",
+    "architect-fees",
+    "plot-comparison",
+  ],
+  "interior-design": ["apartment-renovation-ahmedabad", "stone-samples"],
+  "residential-design": ["bungalow-area", "narrow-plan"],
+  "commercial-architecture": ["retail-threshold", "two-routes"],
+  "landscape-design": ["courtyard-rain", "shading-a-home"],
+  visualisation: ["brief-an-architect", "lighting-after-dark"],
+  "renovation-design": ["renovation-survey", "renovation-phasing"],
+  "lighting-design": ["lighting-after-dark", "west-facing"],
+  "bespoke-joinery": ["library-joinery", "timber-finishes"],
+  "terrace-design": ["terrace-in-monsoon", "balcony-depth"],
+  "villa-design": ["bungalow-quote-ahmedabad", "villa-timeline"],
+  "space-planning": ["two-routes", "bedroom-privacy"],
+  "kitchen-design": ["kitchen-island", "budget-review"],
+  "workplace-design": ["office-brief", "home-office"],
+  "courtyard-design": ["courtyard-design", "window-breeze"],
+};
+export function SiteReading({ service }: { service: string }) {
+  const nearby = places.filter((p) => p.service === service);
+  const notes = articles.filter(
+    (a) =>
+      reading[service]?.includes(a.slug) &&
+      !nearby.some((p) => p.article === a.slug),
+  );
+  if (!notes.length && !nearby.length) return null;
+  return (
+    <section className="districts">
+      <small>Before your first meeting</small>
+      <h2>Questions to take to the site</h2>
+      <div className="duet">
+        {nearby.map((p) => (
+          <Link key={p.slug} href={"/ahmedabad/" + p.slug}>
+            <span>
+              {p.name}
+              <Arrow />
+            </span>
+            {p.title}
+          </Link>
+        ))}
+        {notes.map((a) => (
+          <Link key={a.slug} href={"/insights/" + a.slug}>
+            <span>
+              {a.topic}
+              <Arrow />
+            </span>
+            {a.title}
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+export function ArticleLinks({ slug }: { slug: string }) {
+  return (
+    <>
+      {places
+        .filter((p) => p.article === slug)
+        .map((p) => (
+          <Link key={p.slug} href={"/ahmedabad/" + p.slug}>
+            {p.name} site guide ↗
+          </Link>
+        ))}
+      {services
+        .filter(([key]) => reading[key]?.includes(slug))
+        .map(([key, name]) => (
+          <Link key={key} href={"/services/" + key}>
+            {name} services ↗
+          </Link>
+        ))}
+    </>
+  );
+}
 export function ToolShelf({ slug }: { slug?: string }) {
   const tool = toolsIndex.find((v) => v[0] === slug);
   return tool ? (
@@ -48,9 +124,9 @@ export function AreaIndex() {
       <small>One studio · All of Ahmedabad</small>
       <h2>Neighbourhood field guides</h2>
       <p>
-        We work across Ahmedabad from our Makarba studio. Choose a site visit
-        exercise below or <Link href="/contact">send your brief</Link> from
-        anywhere in the city. These are design scenarios for a first visit.
+        We work across Ahmedabad from our Prahlad Nagar studio. Choose a site
+        visit exercise below or <Link href="/contact">send your brief</Link>{" "}
+        from anywhere in the city. These are design scenarios for a first visit.
       </p>
       <div className="duet">
         {places.map((p) => (

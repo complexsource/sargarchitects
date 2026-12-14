@@ -243,7 +243,7 @@ export function StudioMap() {
           referrerPolicy="no-referrer"
           src={
             "https://www.google.com/maps?q=" +
-            encodeURIComponent(data.address) +
+            encodeURIComponent(data.building) +
             "&z=17&output=embed"
           }
         />
@@ -261,7 +261,7 @@ export function StudioMap() {
             <circle cx="20" cy="19" r="6" />
           </svg>
           <h3>Titanium Heights</h3>
-          <small>Makarba · Ahmedabad</small>
+          <small>A-1103 · Prahlad Nagar</small>
           <p>
             Allow Google Maps to view the interactive map. Google may use
             cookies and receives your IP address.

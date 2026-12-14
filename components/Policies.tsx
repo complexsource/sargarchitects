@@ -6,7 +6,7 @@ const documents: Record<string, string[][]> = {
   privacy: [
     [
       "Who handles your information",
-      "Sarg Architect, Titanium Heights, Makarba, Ahmedabad, Gujarat 380015, India operates this website. This notice covers visitors and prospective clients. A commissioned project may involve separate records and terms.",
+      `Sarg Architect operates this website from ${data.address}. This notice covers visitors and prospective clients. A commissioned project may involve separate records and terms.`,
     ],
     [
       "What you share",
