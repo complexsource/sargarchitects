@@ -7,8 +7,12 @@ export { articles };
 export const base = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.sargarchitects.design"
 ).replace(/\/$/, "");
+export const studioPreview = "/canopy-ahmedabad.jpg";
 export const entries: Record<string, string[]> = {
-  "": ["Architecture & Interior Design in Ahmedabad", data.intro],
+  "": [
+    "Architects & Interior Designers in Ahmedabad",
+    "Sarg Architect & Design plans homes, offices and interiors across Ahmedabad. Explore 3D walkthroughs or book a visit to our Prahlad Nagar studio.",
+  ],
   ...pages,
 };
 entries.planning = [

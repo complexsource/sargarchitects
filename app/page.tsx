@@ -17,6 +17,11 @@ export default function Home() {
           <small>01 / The studio</small>
           <div>
             <h2>{data.intro}</h2>
+            <p>
+              We design homes, offices and retail spaces across Ahmedabad. Meet
+              us by appointment at A-1103, Titanium Heights, near Vodafone House
+              on Corporate Road, Prahlad Nagar.
+            </p>
             <Link className="line" href="/about">
               About the studio <Arrow />
             </Link>

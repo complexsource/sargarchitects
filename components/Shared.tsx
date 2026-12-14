@@ -11,6 +11,7 @@ import {
   pair,
   articles,
   img,
+  studioPreview,
 } from "../lib";
 import { Arrow } from "./Ui";
 export function meta(id: string) {
@@ -46,10 +47,29 @@ export function meta(id: string) {
       ? img(photo)
       : article
         ? articleCover(article)
-        : (visual?.src ?? (i >= 0 ? img(i) : "/share.jpg"));
+        : (visual?.src ?? (i >= 0 ? img(i) : studioPreview));
+  const preview = {
+    url: base + image,
+    type: image.endsWith(".webp") ? "image/webp" : "image/jpeg",
+    ...(image === studioPreview ? { width: 1200, height: 630 } : {}),
+    alt:
+      photo !== undefined
+        ? data.projects[photo].alt
+        : article
+          ? "Illustration for " + article.title
+          : i >= 0
+            ? data.projects[i].alt
+            : (visual?.alt ??
+              "Canopy House concept at sunset with a shaded terrace and garden pool"),
+  };
   return {
     title,
     description,
+    robots: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large" as const,
+    },
     alternates: { canonical: "/" + id },
     openGraph: {
       title,
@@ -64,25 +84,13 @@ export function meta(id: string) {
             section: article.topic,
           }
         : { type: "website" as const }),
-      images: [
-        {
-          url: image,
-          alt:
-            photo !== undefined
-              ? data.projects[photo].alt
-              : article
-                ? "Illustration for " + article.title
-                : i >= 0
-                  ? data.projects[i].alt
-                  : (visual?.alt ?? data.name + " · Canopy House concept"),
-        },
-      ],
+      images: [preview],
     },
     twitter: {
       card: "summary_large_image" as const,
       title,
       description,
-      images: [image],
+      images: [preview],
     },
   };
 }
@@ -106,6 +114,7 @@ export function crumbs(id: string) {
   ];
 }
 export function Schema({ id }: { id: string }) {
+  const preview = meta(id).openGraph.images[0];
   const [name, description] = entries[id],
     url = base + "/" + id,
     org = { "@id": base + "/#studio" },
@@ -130,7 +139,7 @@ export function Schema({ id }: { id: string }) {
       sameAs: [data.profile],
       hasMap: data.map,
       geo: { "@type": "GeoCoordinates", ...data.buildingPin },
-      image: base + "/share.jpg",
+      image: base + studioPreview,
       areaServed: {
         "@type": "City",
         name: "Ahmedabad",
@@ -192,6 +201,15 @@ export function Schema({ id }: { id: string }) {
       url,
       isPartOf: site,
       "@id": url + "#page",
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        "@id": url + "#primary-image",
+        url: preview.url,
+        contentUrl: preview.url,
+        caption: preview.alt,
+        width: preview.width,
+        height: preview.height,
+      },
       inLanguage: "en-IN",
       publisher: org,
       ...(area

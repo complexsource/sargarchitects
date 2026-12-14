@@ -14,7 +14,12 @@ assert(urls.length >= 87);
 const imageUrls = [...xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(
   (m) => new URL(m[1]),
 );
-assert(imageUrls.length >= 67);
+assert(imageUrls.length >= 68);
+const favicon = await fetch(host + "/favicon.ico");
+assert.equal(favicon.status, 200);
+const ico = Buffer.from(await favicon.arrayBuffer());
+assert.equal(ico.readUInt16LE(2), 1);
+assert(ico.readUInt16LE(4) >= 1);
 for (const image of imageUrls) assert.equal(image.origin, site);
 const slugs = new Set(urls.map((u) => u.pathname));
 assert.equal(slugs.size, urls.length);
@@ -44,12 +49,28 @@ for (const url of urls) {
   );
   const image = head.match(/property="og:image" content="(.*?)"/)?.[1];
   assert(image?.startsWith(site + "/"), url.pathname);
+  assert(head.includes("max-image-preview:large"), url.pathname);
+  assert(
+    head.includes('name="twitter:image" content="' + image + '"'),
+    url.pathname,
+  );
+  assert(head.includes('property="og:image:alt"'), url.pathname);
+  if (url.pathname === "/") {
+    assert(head.includes("/favicon.ico"));
+    assert(imageUrls.some((u) => u.href === image));
+    assert(head.includes('property="og:image:width" content="1200"'));
+    assert(head.includes('property="og:image:height" content="630"'));
+    assert(main.includes("Prahlad Nagar"));
+  }
   photos.add(new URL(image).pathname);
   const canonical = head.match(/rel="canonical" href="([^"]+)"/)?.[1];
   assert.equal(new URL(canonical).href, url.href);
   const graph = JSON.parse(
     html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1],
   )["@graph"];
+  const page = graph.find((g) => g["@id"] === url.href + "#page");
+  assert.equal(page?.primaryImageOfPage?.contentUrl, image, url.pathname);
+  assert(page.primaryImageOfPage.caption, url.pathname);
   for (const g of graph)
     for (const t of [g["@type"]].flat()) types[t] = (types[t] || 0) + 1;
   if (url.pathname.startsWith("/insights/")) {
