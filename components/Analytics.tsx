@@ -1,11 +1,14 @@
 "use client";
-import { useRef, useEffect } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useAnalytics, Preferences } from "./Consent";
 import Script from "next/script";
 import { useReportWebVitals } from "next/web-vitals";
 const ga = process.env.NEXT_PUBLIC_GA_ID,
   gtm = process.env.NEXT_PUBLIC_GTM_ID;
+// Keep tracking state for this document, including across React remounts.
+let started = false;
+let lastPage: string | undefined;
 declare global {
   interface Window {
     dataLayer: unknown[];
@@ -26,12 +29,11 @@ function vital({ name, value }: { name: string; value: number }) {
 }
 export default function Analytics() {
   const path = usePathname(),
-    started = useRef(false),
     on = useAnalytics() && Boolean(ga || gtm);
   useReportWebVitals(vital);
   useEffect(() => {
-    if (!on || started.current) return;
-    started.current = true;
+    if (!on || started) return;
+    started = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () {
       window.dataLayer.push(arguments);
@@ -47,7 +49,7 @@ export default function Analytics() {
     else {
       window.gtag("js", new Date());
       window.gtag("config", ga, {
-        send_page_view: false,
+        send_page_view: true,
         cookie_expires: 15552000,
         cookie_update: false,
         page_location: location.origin + location.pathname,
@@ -57,9 +59,14 @@ export default function Analytics() {
   }, [on]);
   useEffect(() => {
     if (!on) return;
-    track("page_view", { page_title: document.title });
-    if (/^\/(services|projects)\//.test(path))
-      track(path.startsWith("/projects") ? "view_project" : "view_service");
+    if (lastPage !== path) {
+      // Direct GA sends the landing view with config. GTM uses explicit events.
+      if (gtm || lastPage !== undefined)
+        track("page_view", { page_title: document.title });
+      lastPage = path;
+      if (/^\/(services|projects)\//.test(path))
+        track(path.startsWith("/projects") ? "view_project" : "view_service");
+    }
     const click = (e: MouseEvent) => {
       const el = (e.target as Element).closest<HTMLElement>("a,button");
       const h = el?.getAttribute("href") || "";
